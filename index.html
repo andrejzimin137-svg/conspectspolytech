@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Конспекты — личный архив</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #F07BAF;
+  --pink-dark: #e86a9e;
+  --black: #141414;
+  --ink: #1a1a1a;
+  --cream: #F5F1ED;
+  --paper: #FAF8F5;
+  --gray: #8a8683;
+  --line: #d9d4cf;
+  --line-dark: #333;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+/* Utility */
+.display {
+  font-family: 'Bebas Neue', 'Impact', 'Arial Black', 'Helvetica Neue Condensed', sans-serif;
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Header */
+.site-header {
+  background: var(--black);
+  color: #fff;
+  padding: 0 32px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #2a2a2a;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  background: var(--pink);
+  display: inline-block;
+  flex-shrink: 0;
+  position: relative;
+}
+.brand-mark::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  width: 8px;
+  height: 8px;
+  background: var(--black);
+  border-radius: 50%;
+}
+.brand-name {
+  font-family: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.08em;
+  color: #fff;
+  line-height: 1;
+  padding-top: 3px;
+}
+.brand-name span { color: var(--pink); }
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.nav-link {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #bdb8b3;
+  transition: color 0.2s;
+  cursor: pointer;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+}
+.nav-link:hover { color: #fff; }
+.nav-link.active { color: var(--pink); border-bottom-color: var(--pink); }
+.nav-count {
+  font-size: 10px;
+  color: #777;
+  margin-left: 6px;
+  letter-spacing: 0.05em;
+}
+
+/* Mobile nav */
+.menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  margin-right: -6px;
+}
+.menu-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #fff;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.mobile-nav {
+  display: none;
+  background: #1a1a1a;
+  border-bottom: 1px solid #333;
+  padding: 10px 20px 18px;
+}
+.mobile-nav.open { display: block; }
+.mobile-nav .nav-link {
+  display: block;
+  padding: 14px 0;
+  border-bottom: 1px solid #2f2f2f;
+  font-size: 13px;
+}
+.mobile-nav .nav-link:last-child { border-bottom: none; }
+
+/* Views */
+.view { display: none; min-height: calc(100vh - 68px); }
+.view.active { display: block; }
+
+/* HERO */
+.hero {
+  background: var(--black);
+  color: #fff;
+  padding: 48px 32px 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+}
+.hero-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #bdb8b3;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hero-kicker::before {
+  content: '';
+  width: 46px;
+  height: 2px;
+  background: var(--pink);
+  flex-shrink: 0;
+}
+.hero-meta {
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #bdb8b3;
+  letter-spacing: 0.04em;
+}
+.hero-meta strong {
+  display: block;
+  font-family: 'Bebas Neue', 'Impact', sans-serif;
+  font-size: 54px;
+  line-height: 0.9;
+  color: var(--pink);
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+.hero-title {
+  font-family: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(84px, 14.5vw, 280px);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  color: var(--pink);
+  margin: 0;
+  padding: 10px 0 0;
+  word-wrap: break-word;
+  position: relative;
+  z-index: 2;
+}
+.hero-title .line { display: block; }
+.hero-title .line-indent { padding-left: 0.12em; }
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  padding: 28px 0 32px;
+  position: relative;
+  z-index: 2;
+}
+.hero-lead {
+  max-width: 420px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #d6d1cc;
+}
+.hero-lead p { margin: 0 0 6px; }
+.hero-lead .muted { color: #8f8a86; font-size: 13px; }
+.hero-scroll {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d6d1cc;
+  cursor: pointer;
+  padding-bottom: 6px;
+}
+.hero-scroll:hover { color: var(--pink); }
+.scroll-arrow {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #555;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.hero-scroll:hover .scroll-arrow { border-color: var(--pink); transform: translateY(3px); }
+.scroll-arrow svg { width: 18px; height: 18px; }
+
+/* Stats strip */
+.stats-strip {
+  background: var(--pink);
+  color: var(--black);
+  padding: 22px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.stats-strip-left {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.stat {
+  min-width: 70px;
+}
+.stat-value {
+  font-family: 'Bebas Neue', 'Impact', sans-serif;
+  font-size: 42px;
+  line-height: 0.9;
+  display: block;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #3d1f2e;
+}
+.stats-strip-right {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #3d1f2e;
+  text-align: right;
+  max-width: 340px;
+  line-height: 1.7;
+}
+
+/* Section header */
+.section-header {
+  padding: 54px 32px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--cream);
+}
+.section-title {
+  font-family: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(48px, 7.5vw, 120px);
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin: 0;
+}
+.section-title .pink { color: var(--pink); }
+.section-title .outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+  text-stroke: 1.5px var(--ink);
+}
+.section-note {
+  max-width: 340px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #5e5a57;
+  padding-bottom: 10px;
+}
+.section-note .label {
+  display: block;
+  color: var(--pink);
+  margin-bottom: 10px;
+}
+
+/* Subject cards */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--line);
+  gap: 1px;
+  border-bottom: 1px solid var(--line);
+}
+.subject-card {
+  background: var(--paper);
+  padding: 28px 28px 24px;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: background-color 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.subject-card:hover { background: #fff; }
+.subject-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+.subject-num {
+  font-family: 'Bebas Neue', 'Impact', sans-serif;
+  font-size: 22px;
+  color: var(--pink);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+.subject-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7a7673;
+  border: 1px solid #d6d1cc;
+  padding: 7px 10px;
+  background: transparent;
+}
+.subject-visual {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0 28px;
+  min-height: 160px;
+  position: relative;
+}
+.subject-icon {
+  font-family: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(72px, 6vw, 130px);
+  line-height: 0.85;
+  color: #ece7e2;
+  text-align: center;
+  transition: color 0.25s, transform 0.25s;
+  user-select: none;
+  white-space: pre-line;
+}
+.subject-card:hover .subject-icon {
+  color: #f7d7e6;
+  transform: scale(1.02);
+}
+.subject-icon-accent {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--pink);
+  border-radius: 50%;
+  right: 10%;
+  top: 18%;
+  opacity: 0.5;
+  transition: transform 0.25s, opacity 0.25s;
+}
+.subject-card:hover .subject-icon-accent {
+  transform: scale(1.1);
+  opacity: 0.9;
+}
+.subject-card:nth-child(2) .subject-icon-accent {
+  border-radius: 0;
+  transform: rotate(12deg);
+  top: auto;
+  bottom: 20%;
+  left: 12%;
+  right: auto;
+}
+.subject-card:nth-child(3) .subject-icon-accent {
+  width: 90px;
+  height: 90px;
+  border-radius: 0;
+  top: 30%;
+  right: 15%;
+}
+.subject-card:nth-child(4) .subject-icon-accent {
+  width: 56px;
+  height: 56px;
+  bottom: 18%;
+  top: auto;
+  right: 18%;
+}
+.subject-name {
+  font-family: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(30px, 2.6vw, 44px);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.subject-desc {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #666260;
+  margin: 0 0 20px;
+  max-width: 320px;
+  min-height: 44px;
+}
+.subject-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid #e3ddd8;
+}
+.subject-count {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6d6966;
+}
+.subject-count strong {
+  color: var(--pink);
+  font-size: 22px;
+  font-family: 'Bebas Neue', 'Impact', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  margin-right: 6px;
+  vertical-align: -0.05em;
+}
+.card-arrow {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #cfc9c4;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.subject-card:hover .card-arrow {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #fff;
+  transform: translateX(3px);
+}
+.card-arrow svg { width: 18px; height: 18px; }
+
+/* About / bottom band */
+.about-band {
+  background: var(--black);
+  color: #fff;
+  padding: 56px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: end;
+}
+.about-band-title {
+  font-family: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(46px, 6.5vw, 110px);
+  line-height: 0.9;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+.about-band-title .pink { color: var(--pink); }
+.about-band-text {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #cfcac5;
+  max-width: 520px;
+  justify-self: end;
+}
+.about-band-text p { margin: 0 0 14px; }
+.about-band-text p:last-child { margin-bottom: 0; }
+.about-band-text .sig {
+  color: var(--pink);
+  font-weight: 600;
+  margin-top: 18px;
+}
+
+/* SUBJECT PAGE */
+.subject-hero {
+  background: var(--pink);
+  color: var(--black);
+  padding: 36px 32px 40px;
+  border-bottom: 1px solid #d96a97;
+}
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 34px;
+  flex-wrap: wrap;
+}
+.breadcrumb a, .breadcrumb button {
+  color: #3d1f2e;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+}
+.breadcrumb a:hover, .breadcrumb button:hover { border-bottom-color: #3d1f2e; }
+.breadcrumb .sep { color: #6a3a52; }
+.breadcrumb .current { color: var(--black); }
+.subject-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: end;
+}
+.subject-hero-num {
+  font-family: 'Bebas Neue', 'Impact', sans-serif;
+  font-size: 28px;
+  line-height: 1;
+  margin-bottom: 16px;
+  color: #3d1f2e;
+}
+.subject-hero-title {
+  font-family: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(56px, 8.5vw, 150px);
+  line-height: 0.86;
+  margin: 0 0 22px;
+  letter-spacing: 0.01em;
+  color: var(--black);
+  word-wrap: break-word;
+}
+.subject-hero-sub {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #3d1f2e;
+  max-width: 640px;
+  margin: 0;
+  font-weight: 500;
+}
+.subject-hero-side {
+  text-align: right;
+  padding-bottom: 8px;
+}
+.subject-hero-count {
+  font-family: 'Bebas Neue', 'Impact', sans-serif;
+  font-size: 72px;
+  line-height: 0.85;
+  color: var(--black);
+  display: block;
+}
+.subject-hero-count-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #3d1f2e;
+  display: block;
+  margin-top: 8px;
+  margin-bottom: 24px;
+}
+.btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border: 1px solid #3d1f2e;
+  color: var(--black);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.2s;
+  background: transparent;
+}
+.btn-outline-dark:hover {
+  background: var(--black);
+  color: var(--pink);
+  border-color: var(--black);
+}
+.btn-outline-dark svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* Topic list */
+.topic-list-wrap {
+  background: var(--cream);
+  padding: 0 32px 60px;
+}
+.topic-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+.topic-list-header .label { color: #6d6966; }
+.topic-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.topic-item {
+  border-bottom: 1px solid var(--line);
+}
+.topic-link {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 54px;
+  gap: 24px;
+  align-items: start;
+  padding: 28px 0;
+  cursor: pointer;
+  transition: padding-left 0.2s, background-color 0.2s;
+  text-decoration: none;
+}
+.topic-link:hover { padding-left: 8px; }
+.topic-num {
+  font-family: 'Bebas Neue', 'Impact', sans-serif;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--pink);
+  padding-top: 2px;
+}
+.topic-body { min-width: 0; }
+.topic-title {
+  font-size: 22px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+.topic-link:hover .topic-title { color: #000; }
+.topic-preview {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #6f6a66;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 900px;
+}
+.topic-arrow {
+  justify-self: end;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ccc7c2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555250;
+  transition: all 0.2s;
+  margin-top: 4px;
+}
+.topic-link:hover .topic-arrow {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #fff;
+  transform: translateX(4px);
+}
+.topic-arrow svg { width: 18px; height: 18px; }
+
+/* Add topic */
+.topic-list-header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.add-topic-btn {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: 10px 14px;
+  border: 1px solid #b8b2ad;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.add-topic-btn:hover {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #fff;
+}
+.add-form {
+  border-bottom: 1px solid var(--line);
+  background: #efeae6;
+}
+.add-form-inner {
+  padding: 28px 0 30px;
+  max-width: 760px;
+}
+.add-form-title {
+  font-family: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+  font-size: 40px;
+  line-height: 0.95;
+  margin-bottom: 22px;
+  color: var(--ink);
+}
+.add-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5e5a57;
+  margin-bottom: 8px;
+}
+.add-input, .add-textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: #fbf9f7;
+  border: 1px solid #cfc9c4;
+  padding: 14px 16px;
+  outline: none;
+  margin-bottom: 18px;
+  border-radius: 0;
+}
+.add-input:focus, .add-textarea:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(240,123,175,0.12);
+}
+.add-textarea {
+  min-height: 220px;
+  resize: vertical;
+  line-height: 1.7;
+}
+.add-form-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.btn-primary {
+  background: var(--pink);
+  color: #fff;
+  border: 1px solid var(--pink);
+  padding: 14px 22px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary:hover { background: #e56a9d; border-color: #e56a9d; }
+.btn-ghost {
+  background: transparent;
+  color: #555250;
+  border: 1px solid #b8b2ad;
+  padding: 14px 22px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.btn-ghost:hover { border-color: #777; color: #222; }
+.add-form-note {
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #777370;
+}
+.topic-user-badge {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a35678;
+  border: 1px solid #e7bfd3;
+  padding: 4px 7px;
+  vertical-align: middle;
+  background: #fbf2f7;
+}
+.topic-delete-btn {
+  margin-top: 10px;
+  font-size: 11px;
+  color: #8a4a63;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.topic-delete-btn:hover { color: #c0395f; }
+
+/* TOPIC PAGE */
+.topic-hero {
+  background: var(--black);
+  color: #fff;
+  padding: 36px 32px 44px;
+}
+.topic-hero .breadcrumb a,
+.topic-hero .breadcrumb button { color: #a8a3a0; }
+.topic-hero .breadcrumb a:hover,
+.topic-hero .breadcrumb button:hover { border-bottom-color: #a8a3a0; color: #fff; }
+.topic-hero .breadcrumb .sep { color: #666; }
+.topic-hero .breadcrumb .current { color: var(--pink); }
+.topic-hero-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.topic-hero-label::before {
+  content: '';
+  width: 32px;
+  height: 2px;
+  background: var(--pink);
+}
+.topic-hero-title {
+  font-family: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(44px, 6.2vw, 112px);
+  line-height: 0.92;
+  margin: 0;
+  letter-spacing: 0.01em;
+  color: #fff;
+  max-width: 1280px;
+  word-wrap: break-word;
+}
+.topic-hero-title .pink { color: var(--pink); }
+.topic-hero-meta {
+  margin-top: 28px;
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #a8a3a0;
+  letter-spacing: 0.04em;
+}
+.topic-hero-meta a {
+  color: #d6d1cc;
+  text-decoration: none;
+  border-bottom: 1px solid #666;
+  padding-bottom: 2px;
+}
+.topic-hero-meta a:hover { color: var(--pink); border-bottom-color: var(--pink); }
+
+/* Content */
+.content-wrap {
+  background: var(--cream);
+  padding: 0 32px;
+}
+.content-layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 860px) minmax(0, 1fr);
+  gap: 56px;
+  padding: 44px 0 60px;
+  align-items: start;
+}
+.content-main {
+  min-width: 0;
+}
+.content-body {
+  font-size: 17px;
+  line-height: 1.85;
+  color: #2a2827;
+}
+.content-body p {
+  margin: 0 0 18px;
+}
+.content-body h2 {
+  font-family: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(30px, 3.5vw, 48px);
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  margin: 42px 0 18px;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+.content-body h2:first-child { margin-top: 0; }
+.content-body h3 {
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 700;
+  margin: 32px 0 14px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.content-body h4 {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 700;
+  margin: 26px 0 10px;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.content-body ul, .content-body ol {
+  margin: 0 0 20px;
+  padding-left: 24px;
+}
+.content-body li {
+  margin-bottom: 10px;
+  padding-left: 6px;
+}
+.content-body ul li::marker { color: var(--pink); }
+.content-body ol li::marker {
+  color: var(--pink);
+  font-weight: 700;
+}
+.content-body blockquote {
+  margin: 24px 0;
+  padding: 20px 24px;
+  border-left: 4px solid var(--pink);
+  background: #f0eae6;
+  color: #3a3837;
+}
+.content-body blockquote p:last-child { margin-bottom: 0; }
+.content-body pre {
+  margin: 20px 0;
+  padding: 20px 22px;
+  background: #1a1a1a;
+  color: #f0ece8;
+  overflow-x: auto;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  border-left: 4px solid var(--pink);
+}
+.content-body code {
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 0.92em;
+  background: #ece7e2;
+  padding: 2px 6px;
+}
+.content-body pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+.content-body strong { color: #111; }
+.content-body .kicker-line {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7a7572;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.content-body hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 30px 0;
+}
+.content-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0 24px;
+  font-size: 15px;
+}
+.content-body th, .content-body td {
+  border: 1px solid #d8d3ce;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.content-body th {
+  background: #ece7e2;
+  font-weight: 700;
+}
+
+/* Sidebar */
+.content-aside {
+  position: sticky;
+  top: 92px;
+  padding-top: 6px;
+}
+.aside-block {
+  border-top: 2px solid var(--ink);
+  padding: 20px 0 28px;
+}
+.aside-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7a7673;
+  margin-bottom: 14px;
+  display: block;
+}
+.aside-subject-name {
+  font-family: 'Bebas Neue', 'Impact', sans-serif;
+  font-size: 34px;
+  line-height: 0.95;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+.aside-subject-name a {
+  text-decoration: none;
+  color: inherit;
+}
+.aside-subject-name a:hover { color: var(--pink); }
+.aside-meta {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #666260;
+  margin: 0;
+}
+.aside-topics {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.aside-topics li {
+  border-bottom: 1px solid #e3ddd8;
+}
+.aside-topic-link {
+  display: flex;
+  gap: 12px;
+  padding: 11px 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #555250;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.aside-topic-link:hover { color: var(--ink); }
+.aside-topic-link.active {
+  color: var(--ink);
+  font-weight: 700;
+}
+.aside-topic-link .n {
+  color: var(--pink);
+  font-family: 'Bebas Neue', 'Impact', sans-serif;
+  font-size: 16px;
+  line-height: 1.2;
+  min-width: 20px;
+  flex-shrink: 0;
+}
+.aside-pdf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--pink);
+  padding-bottom: 4px;
+}
+.aside-pdf-link:hover { color: var(--pink); }
+.aside-pdf-link svg { width: 16px; height: 16px; }
+
+/* Topic nav */
+.topic-nav {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 0 32px;
+}
+.topic-nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 20px;
+  align-items: stretch;
+  min-height: 100px;
+}
+.topic-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 0;
+  text-decoration: none;
+  cursor: pointer;
+  min-width: 0;
+}
+.topic-nav-link:hover .topic-nav-title { color: var(--pink); }
+.topic-nav-link.prev { justify-self: start; }
+.topic-nav-link.next { justify-self: end; text-align: right; }
+.topic-nav-link.center {
+  justify-self: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 24px;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+.topic-nav-dir {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7a7673;
+  display: block;
+  margin-bottom: 6px;
+}
+.topic-nav-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+  transition: color 0.2s;
+  display: block;
+}
+.topic-nav-arrow {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #ccc7c2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  color: #555;
+}
+.topic-nav-link:hover .topic-nav-arrow {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+.topic-nav-link.center .topic-nav-title {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a7673;
+}
+.topic-nav-link.center:hover .topic-nav-title { color: var(--pink); }
+.topic-nav-empty { display: block; }
+
+/* Footer */
+.site-footer {
+  background: #0f0f0f;
+  color: #a8a3a0;
+  padding: 28px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.footer-brand {
+  font-family: 'Bebas Neue', 'Impact', sans-serif;
+  font-size: 42px;
+  line-height: 0.9;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+.footer-brand span { color: var(--pink); }
+.footer-left p {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #777370;
+}
+.footer-right {
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #777370;
+}
+.footer-right .pink { color: var(--pink); }
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .subjects-grid { grid-template-columns: repeat(2, 1fr); }
+  .subject-card { min-height: 360px; }
+  .content-layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; }
+}
+@media (max-width: 980px) {
+  .content-layout { grid-template-columns: 1fr; gap: 10px; }
+  .content-aside { position: static; order: -1; }
+  .aside-topic-list-block { display: none; }
+  .about-band { grid-template-columns: 1fr; }
+  .about-band-text { justify-self: start; }
+}
+@media (max-width: 800px) {
+  .site-header { padding: 0 20px; }
+  .main-nav { display: none; }
+  .menu-toggle { display: inline-flex; }
+  .hero { padding: 32px 20px 0; }
+  .hero-top { flex-direction: column; align-items: flex-start; }
+  .hero-meta { text-align: left; }
+  .hero-meta strong { font-size: 44px; }
+  .hero-bottom { flex-direction: column; align-items: flex-start; }
+  .stats-strip { padding: 22px 20px; }
+  .section-header { padding: 40px 20px 24px; flex-direction: column; align-items: flex-start; }
+  .subjects-grid { grid-template-columns: 1fr; }
+  .subject-card { min-height: 300px; padding: 24px 20px; }
+  .about-band { padding: 40px 20px; }
+  .subject-hero { padding: 28px 20px 32px; }
+  .subject-hero-grid { grid-template-columns: 1fr; }
+  .subject-hero-side { text-align: left; }
+  .subject-hero-count { font-size: 56px; }
+  .topic-list-wrap { padding: 0 20px 40px; }
+  .topic-list-header { flex-direction: column; align-items: flex-start; }
+  .topic-list-header-right { width: 100%; justify-content: space-between; }
+  .add-form-inner { padding: 24px 0; }
+  .topic-link { grid-template-columns: 48px minmax(0, 1fr) 40px; gap: 14px; padding: 22px 0; }
+  .topic-num { font-size: 26px; }
+  .topic-title { font-size: 18px; }
+  .topic-hero { padding: 28px 20px 34px; }
+  .content-wrap { padding: 0 20px; }
+  .content-body { font-size: 16px; }
+  .topic-nav { padding: 0 20px; }
+  .topic-nav-inner { grid-template-columns: 1fr; min-height: auto; gap: 0; }
+  .topic-nav-link.center { border-left: none; border-right: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 0; order: -1; }
+  .topic-nav-link.next { justify-self: start; text-align: left; }
+  .site-footer { padding: 28px 20px; flex-direction: column; align-items: flex-start; }
+  .footer-right { text-align: left; }
+}
+@media (max-width: 480px) {
+  .hero-title { font-size: 84px; }
+  .topic-link { grid-template-columns: 40px minmax(0, 1fr); }
+  .topic-arrow { display: none; }
+  .stat-value { font-size: 36px; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand" onclick="navigate('home')" role="button" aria-label="На главную">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div class="brand-name">КОНСПЕК<span>ТЫ</span></div>
+  </div>
+  <nav class="main-nav" aria-label="Основная навигация">
+    <button class="nav-link" data-nav="home" onclick="navigate('home')">Все предметы</button>
+    <button class="nav-link" data-nav="history" onclick="navigate('subject','history')">История</button>
+    <button class="nav-link" data-nav="math" onclick="navigate('subject','math')">Математика</button>
+    <button class="nav-link" data-nav="russian" onclick="navigate('subject','russian')">Русский</button>
+    <button class="nav-link" data-nav="vvpd" onclick="navigate('subject','vvpd')">ВВПД</button>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<div class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация">
+  <button class="nav-link" onclick="navigate('home');closeMobileNav()">Все предметы</button>
+  <button class="nav-link" onclick="navigate('subject','history');closeMobileNav()">История</button>
+  <button class="nav-link" onclick="navigate('subject','math');closeMobileNav()">Математика</button>
+  <button class="nav-link" onclick="navigate('subject','russian');closeMobileNav()">Русский</button>
+  <button class="nav-link" onclick="navigate('subject','vvpd');closeMobileNav()">ВВПД</button>
+</div>
+
+<!-- HOME VIEW -->
+<main id="view-home" class="view active">
+  <section class="hero">
+    <div class="hero-top">
+      <div class="hero-kicker">Личный учебный архив</div>
+      <div class="hero-meta">
+        <strong>04</strong>
+        предмета в коллекции
+      </div>
+    </div>
+    <h1 class="hero-title" aria-label="Мои конспекты">
+      <span class="line">МОИ</span>
+      <span class="line">КОНСПЕК-</span>
+      <span class="line line-indent">ТЫ</span>
+    </h1>
+    <div class="hero-bottom">
+      <div class="hero-lead">
+        <p>Все лекции и материалы в одном месте.</p>
+        <p class="muted">Выбирай предмет, открывай тему и возвращайся к нужному конспекту в пару кликов.</p>
+      </div>
+      <button class="hero-scroll" onclick="document.getElementById('subjectsSection').scrollIntoView({behavior:'smooth'})" aria-label="Перейти к предметам">
+        <span>Смотреть предметы</span>
+        <span class="scroll-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <div class="stats-strip">
+    <div class="stats-strip-left">
+      <div class="stat">
+        <span class="stat-value">04</span>
+        <span class="stat-label">Предмета</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="statTopics">46</span>
+        <span class="stat-label">Темы</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">01</span>
+        <span class="stat-label">Архив</span>
+      </div>
+    </div>
+    <div class="stats-strip-right">
+      История, высшая математика, русский язык и введение в профессиональную деятельность.
+    </div>
+  </div>
+
+  <section class="section-header" id="subjectsSection">
+    <h2 class="section-title">
+      <span class="line">ВЫБЕРИ</span>
+      <span class="line"><span class="pink">ПРЕДМЕТ</span></span>
+    </h2>
+    <div class="section-note">
+      <span class="label">Навигация</span>
+      Нажми на карточку предмета, чтобы открыть список тем. Внутри каждой темы — полный конспект и ссылка на оригинальный PDF.
+    </div>
+  </section>
+
+  <div class="subjects-grid" id="subjectsGrid">
+    <!-- rendered by JS -->
+  </div>
+
+  <section class="about-band">
+    <h2 class="about-band-title">ВСЁ <span class="pink">ВАЖНОЕ</span><br>В ОДНОМ МЕСТЕ</h2>
+    <div class="about-band-text">
+      <p>Этот сайт собирает конспекты по предметам в удобную структуру: предмет → тема → материал. Ничего не теряется в папках и чатах.</p>
+      <p>Каждая тема открывается отдельной страницей, а при необходимости можно посмотреть и оригинальный PDF-файл.</p>
+      <p class="sig">Сделано для учебы, без лишнего шума.</p>
+    </div>
+  </section>
+</main>
+
+<!-- SUBJECT VIEW -->
+<main id="view-subject" class="view">
+  <section class="subject-hero">
+    <div class="breadcrumb">
+      <button onclick="navigate('home')">Конспекты</button>
+      <span class="sep">/</span>
+      <span class="current" id="subjectBreadcrumb">Предмет</span>
+    </div>
+    <div class="subject-hero-grid">
+      <div>
+        <div class="subject-hero-num" id="subjectNum">01</div>
+        <h1 class="subject-hero-title" id="subjectTitle">ПРЕДМЕТ</h1>
+        <p class="subject-hero-sub" id="subjectSubtitle"></p>
+      </div>
+      <div class="subject-hero-side">
+        <span class="subject-hero-count" id="subjectCount">0</span>
+        <span class="subject-hero-count-label">тем в разделе</span>
+        <a class="btn-outline-dark" id="subjectPdfLink" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M10 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-4"/></svg>
+          <span>Открыть PDF</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="topic-list-wrap">
+    <div class="topic-list-header">
+      <span class="label">Список тем</span>
+      <div class="topic-list-header-right">
+        <span class="label topic-file-name" id="subjectFileName"></span>
+        <button class="add-topic-btn" id="addTopicToggle" onclick="toggleAddForm()">+ Добавить тему</button>
+      </div>
+    </div>
+    <div class="add-form" id="addForm" style="display:none;">
+      <div class="add-form-inner">
+        <div class="add-form-title">Новая тема</div>
+        <label class="add-label" for="addTopicTitle">Название темы</label>
+        <input class="add-input" id="addTopicTitle" type="text" placeholder="Например: Лекция 5. Новая тема">
+        <label class="add-label" for="addTopicContent">Текст конспекта</label>
+        <textarea class="add-textarea" id="addTopicContent" placeholder="Вставьте или напишите текст конспекта..."></textarea>
+        <div class="add-form-actions">
+          <button class="btn-primary" onclick="saveNewTopic()">Сохранить тему</button>
+          <button class="btn-ghost" onclick="toggleAddForm(false)">Отмена</button>
+        </div>
+        <p class="add-form-note">Тема сохранится в браузере на этом устройстве. Встроенные конспекты из PDF останутся без изменений.</p>
+      </div>
+    </div>
+    <ul class="topic-list" id="topicList">
+      <!-- rendered by JS -->
+    </ul>
+  </div>
+</main>
+
+<!-- TOPIC VIEW -->
+<main id="view-topic" class="view">
+  <section class="topic-hero">
+    <div class="breadcrumb">
+      <button onclick="navigate('home')">Конспекты</button>
+      <span class="sep">/</span>
+      <button id="topicBreadcrumbSubject" onclick="navigate('home')">Предмет</button>
+      <span class="sep">/</span>
+      <span class="current" id="topicBreadcrumbTopic">Тема</span>
+    </div>
+    <div class="topic-hero-label" id="topicHeroLabel">Тема</div>
+    <h1 class="topic-hero-title" id="topicTitle">Название темы</h1>
+    <div class="topic-hero-meta">
+      <span id="topicMetaSubject"></span>
+      <span id="topicMetaIndex"></span>
+      <a id="topicPdfLink" href="#" target="_blank" rel="noopener">Открыть оригинальный PDF</a>
+    </div>
+  </section>
+
+  <div class="content-wrap">
+    <div class="content-layout">
+      <article class="content-main">
+        <div class="content-body" id="topicContent">
+          <!-- rendered by JS -->
+        </div>
+      </article>
+      <aside class="content-aside">
+        <div class="aside-block">
+          <span class="aside-label">Предмет</span>
+          <h2 class="aside-subject-name"><a id="asideSubjectLink" href="#">Предмет</a></h2>
+          <p class="aside-meta" id="asideSubjectMeta"></p>
+        </div>
+        <div class="aside-block">
+          <span class="aside-label">Оригинал</span>
+          <a class="aside-pdf-link" id="asidePdfLink" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V7z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg>
+            <span id="asidePdfName">PDF</span>
+          </a>
+        </div>
+        <div class="aside-block aside-topic-list-block">
+          <span class="aside-label">Темы раздела</span>
+          <ul class="aside-topics" id="asideTopicList"></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <nav class="topic-nav" aria-label="Навигация по темам">
+    <div class="topic-nav-inner">
+      <div id="prevTopicWrap" class="topic-nav-empty"></div>
+      <button class="topic-nav-link center" id="backToSubjectBtn">
+        <span class="topic-nav-dir">Все темы</span>
+        <span class="topic-nav-title" id="backToSubjectLabel">К предмету</span>
+      </button>
+      <div id="nextTopicWrap" class="topic-nav-empty"></div>
+    </div>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-left">
+    <div class="footer-brand">КОНСПЕК<span>ТЫ</span></div>
+    <p>Личный архив учебных материалов. Предмет → тема → конспект.</p>
+  </div>
+  <div class="footer-right">
+    <div><span class="pink" id="footerCount">46</span> тем в 4 предметах</div>
+    <div>Санкт-Петербург, 2025–2026</div>
+  </div>
+</footer>
+
+<script>
+
+const DATA = {"subjects": [{"id": "history", "num": "01", "name": "История", "nameUpper": "ИСТОРИЯ", "subtitle": "Александр II и великие реформы", "description": "Личность императора, предпосылки и ход великих реформ, отмена крепостного права.", "file": "pdfs/history.pdf", "fileName": "Подробный конспект по лекции.pdf", "tag": "Лекция", "topics": [{"id": "тема-1", "num": "Тема 1", "title": "Александр II: личность, воспитание и образование", "content": "**Александр II Николаевич (1818–1881)** — российский император, сын Николая I. В \nсилу отсутствия старших братьев довольно рано воспринимался как потенциальный \nпрестолонаследник. \n \n### Воспитание \n- Получил домашнее образование под личным надзором отца — **Николая \nПавловича**, который уделял воспитанию наследника особое внимание. \n- Первые лица при Александре: \n - с **1825 г.** — полковник **К. К. Мердер**; \n - с **1827 г.** — генерал-адъютант **П. П. Ушаков**; \n - с **1834 г.** — генерал-адъютант **Х. А. Ливен**. \n- Наставник и учитель русского языка — надворный советник **В. А. Жуковский**. \n \n### Программа обучения и дисциплины \n- Закон Божий — протоиереи **Г. П. Павский** и **В. Б. Бажанов**. \n- Законодательство — **М. М. Сперанский**. \n- Статистика и история — **К. И. Арсеньев**. \n- Финансы — **Е. Ф. Канкрин**. \n- Внешняя политика — **Ф. И. Бруннов**. \n- Физико-математические науки — **Э. Д. Коллинз**. \n- Естественная история — **К. Б. Триниус**. \n- Технология и химия — **Г. И. Гесс**. \n- Кроме того, Александр обучался военным наукам, английскому, французскому и \nнемецкому языкам, рисованию, фехтованию и другим дисциплинам. \n \n### Иллюстративный материал \n- Портреты наследника цесаревича Александра Николаевича: П. Ф. Соколов, 1829 г.; \nП. Ф. Соколов, 1828 г.; портрет 1855/1856 гг. (атрибуция: Дж. Доу?). \n- Картина К. Лебедева «Разговор императора Александра II с крестьянами в лесу на \nохоте» (кон. XIX в.) — образ императора в контакте с крестьянами. \n \n---"}, {"id": "тема-2", "num": "Тема 2", "title": "Вхождение Александра II в государственные институты и путешествия", "content": "Цесаревич был введён отцом в состав основных государственных институтов \nимперии: \n- **1834 г.** — в Сенат; \n- **1835 г.** — в Святейший правительствующий синод; \n- **с 1841 г.** — член Государственного совета; \n- **с 1842 г.** — член Комитета министров. \n \n### Путешествия \n- **1837 г.** — путешествие по России. \n- **1838–1839 гг.** — путешествие по Европе. \n \n---"}, {"id": "тема-3", "num": "Тема 3", "title": "Коронация Александра II (1856 г.)", "content": "- Коронация императора Александра II состоялась в **1856 г.** \n- В лекции представлены живописные и графические материалы, посвящённые \nкоронации: \n - сцены в Успенском соборе Московского Кремля; \n - миропомазание на царство Александра II; \n - народные гуляния и шествия; \n - изображения коронационных торжеств. \n- Коронация стала символическим началом нового правления и была связана с \nпоследующими масштабными реформами. \n \n---"}, {"id": "тема-4", "num": "Тема 4", "title": "«Великие реформы» Александра II: общий обзор", "content": "Правление Александра II ознаменовалось беспрецедентными по своему масштабу \nреформами — **«великими реформами»**. \n \n### Основные преобразования \n1. **Ликвидация военных поселений** — 1857 г. \n2. **Отмена крепостного права** — 1861 г. \n3. **Финансовая реформа** — 1863 г. \n4. **Реформа высшего образования** — 1863 г. \n5. **Земская реформа** — 1864 г. \n6. **Судебная реформа** — 1864 г. \n7. **Цензурная реформа** — 1865 г. \n8. **Реформа городского самоуправления** — 1870 г. \n9. **Реформа среднего образования** — 1871 г. \n10. **Военная реформа** — 1874 г. \n \nТаким образом, реформы охватили социальную, экономическую, судебную, \nобразовательную, цензурную, городскую и военную сферы. \n \n---"}, {"id": "тема-5", "num": "Тема 5", "title": "Сторонники и проводники реформ", "content": "### Кто выступал за реформы \nВ лекции сторонники и проводники реформ названы: \n- **«просвещённые (или либеральные) бюрократы»**; \n- **«красные»**; \n- **«прогрессисты»**; \n- **«демократические чиновники»**; \n- **«константиновцы»**. \n \n### Главная движущая сила \n- Главной движущей силой преобразований «либеральные бюрократы» \nрассматривали **неограниченную власть императора**. \n- Это важно: реформы готовились и проводились в рамках самодержавной системы, а \nне через ограничение власти монарха. \n \n### Видные сторонники реформ \n- **Великая княгиня Елена Павловна** — один из самых последовательных и \nвлиятельных сторонников реформ. В лекции представлен её портрет работы Ф. К. \nВинтерхальтера, 1862 г. \n- **Великий князь Константин Николаевич** — младший брат Александра II, другой \nвидный сторонник реформ. \n \n---"}, {"id": "тема-6", "num": "Тема 6", "title": "Статистика и география крепостного права", "content": "### Численность крепостных \n- К **10-й ревизии (1858 г.)** доля крепостных во всём населении империи упала до \n**37%**. \n- Согласно переписи населения **1857–1859 гг.**, в крепостной зависимости \nнаходилось **23,1 млн человек** (обоих полов) из **62,5 млн человек**, населявших \nРоссийскую империю. \n \n### Где крепостного права не было \nНа большей части территории Российской империи крепостного права не было: \n- во всех сибирских, азиатских и дальневосточных губерниях и областях; \n- в остзейских губерниях; \n- в казачьих областях; \n- на Северном Кавказе; \n- на самом Кавказе; \n- в Закавказье; \n- в Финляндии; \n- на Аляске. \n \n### Иллюстративный материал \n- Картина Г. Г. Мясоедова «Страдная пора. Косцы» (1887 г.) — образ крестьянского \nтруда. \n- Картина Г. Г. Мясоедова «Сеятель» (1888 г.). \n- Картина В. И. Сурикова «Старик-огородник» (1882 г.). \n \n---"}, {"id": "тема-7", "num": "Тема 7", "title": "Предпосылки отмены крепостного права", "content": "### 7.1. Кризис крепостнической системы \n- Разорение поместий. \n- Низкая экономическая эффективность крепостного хозяйства. \n- Отсутствие возможностей проведения преобразований. \n- Низкая покупательная способность большей части населения. \n- Достижение крестьянскими повинностями — **барщиной и оброком** — своих \nнаивысших пределов. \n \n### 7.2. Необходимость индустриальной модернизации России \n- Развитие капитализма. \n- Промышленный переворот и полномасштабная индустриализация. \n- Рационализация производства. \n- Изменение источников доходов государства. \n- Расширение внутренних источников доходов государства. \n- Форсированное развитие **ВПК** — военно-промышленного комплекса. \n \n### 7.3. Рост социальной напряжённости \n- Оппозиционные настроения в различных слоях общества. \n- Основания революционного движения. \n- Увеличение количества и ожесточённости крестьянских волнений, особенно \nусилившихся во время Крымской войны: \n - **1856 г.** — 66 выступлений; \n - **1859 г.** — уже 797. \n \n### 7.4. Нравственный аспект \n- Крепостное право рассматривалось как явление, противоречащее нравственным \nпредставлениям о свободе и достоинстве человека. \n \n### 7.5. Внешнеполитические нюансы \n- Поражение в Крымской войне показало отставание России и необходимость \nвнутренних преобразований. \n \n### 7.6. Основная причина \n**Основная причина отмены крепостного права — Крымская война и утрата \nвнешнеполитической инициативы** с сопутствующими сомнениями в военно-\nполитической конкурентоспособности империи. \n \n---"}, {"id": "тема-8", "num": "Тема 8", "title": "Подготовка реформ: Секретный комитет и рескрипт Назимова", "content": "### 8.1. Особенность подготовки \n- В отличие от комиссий Николая I, где преобладали нейтральные лица или \nспециалисты по аграрному вопросу (в том числе **Киселёв**, **Бибиков** и др.), \nтеперь подготовка крестьянского вопроса была поручена крупным помещикам-\nкрепостникам. \n- В числе ключевых фигур: председатель Секретного комитета по помещичьим \nкрестьянам **А. Ф. Орлов**, министры **Панин** и **Муравьёв**, сменившие \nКиселёва и Бибикова. \n- Это во многом предопределило результаты реформы. \n \n### 8.2. Секретный комитет 1857 г. \n- **3 января 1857 г.** — учреждён новый Секретный комитет по крестьянскому делу в \nсоставе 11 человек. \n- В составе: бывший шеф жандармов **А. Ф. Орлов**, **М. Н. Муравьёв**, **П. П. \nГагарин** и др. \n- **26 июля** министром внутренних дел и членом комитета **С. С. Ланским** был \nпредставлен официальный проект реформы. \n- Было предложено создать в каждой губернии дворянские комитеты, имеющие \nправо вносить в проект свои поправки. \n \n### 8.3. Рескрипт 20 ноября 1857 г. \n- **Октябрь 1857 г.** — в ответ на письмо дворянства трёх губерний — **Виленской, \nГродненской и Ковенской** — с просьбой отменить крепостное право при условии \nсохранения земельной собственности за помещиками. \n- **20 ноября 1857 г.** — опубликован и разослан всем губернаторам страны \n**«Высочайший рескрипт об освобождении крестьян»** на имя виленского генерал-\nгубернатора **В. И. Назимова**. \n \n---"}, {"id": "тема-9", "num": "Тема 9", "title": "Программа освобождения крестьян в «Рескрипте Назимова»", "content": "Правительственная программа освобождения крестьян включала: \n1. **Уничтожение личной зависимости крестьян** при сохранении всей земли в \nсобственности помещиков. \n2. **Сохранение вотчинной власти** помещиков. \n3. **Предоставление крестьянам определённого количества земли**, за которую они \nобязаны будут платить оброк или отбывать барщину. \n4. Со временем крестьяне обретают **право выкупа крестьянских усадеб** — жилого \nдома и хозяйственных построек. \n5. **Юридическая зависимость ликвидировалась не сразу**, а только по истечении \nпереходного периода — **10 лет**. \n \n### Характер программы \n- Программа преобразований предлагалась в качестве ответной меры на запросы \nдворянства. \n- Дворянство встретило правительственные меры с полным непониманием \nпроисходящего. \n- **Секретный комитет** был преобразован в **Главный комитет по крестьянскому \nделу**. \n- В провинции с **1858 г.** стали открываться **губернские комитеты по \nкрестьянскому делу**. \n \n---"}, {"id": "тема-10", "num": "Тема 10", "title": "Я. И. Ростовцев и новая программа крестьянской реформы", "content": "### Личность \n**Яков Иванович Ростовцев (1803–1860)**: \n- генерал от инфантерии русской императорской армии; \n- главноначальствующий военно-учебными заведениями; \n- разработчик крестьянской реформы 1861 г. \n \n### Роль в подготовке реформы \n- **1857 г.** — назначен членом негласного комитета (с **1858 г.** — Главного \nкомитета) по крестьянскому делу. \n- Был одним из трёх членов образованной при комитете комиссии для рассмотрения \nсообщённых ему проектов и записок. \n- **1858 г.** — заграничный отпуск и кардинальное изменение взглядов на \nкрестьянскую реформу. \n \n### Новая программа 4 декабря 1858 г. \nРостовцев предложил новую программу крестьянской реформы: \n- получение крестьянами **личной свободы**; \n- обеспечение крестьян **наделами земли** (в постоянное пользование) с правом \nвыкупа; \n- для выкупа правительство выделяет крестьянам специальный кредит; \n- утверждение переходного — **«срочнообязанного»** — состояния; \n- создание **органов крестьянского управления**. \n \n### Иллюстративный материал \n- «Портрет Я. И. Ростовцева». С. К. Зарянко, 1855 г. \n \n---"}, {"id": "тема-11", "num": "Тема 11", "title": "Редакционные комиссии", "content": "- Для рассмотрения проектов губернских комитетов и разработки крестьянской \nреформы в **марте 1859 г.** при Главном комитете были созданы **Редакционные \nкомиссии**. \n- Фактически существовала лишь **одна комиссия**. \n- Председатель — **Я. И. Ростовцев**. \n- В лекции представлена иллюстрация «Заседание Редакционной комиссии по \nосвобождению крестьян». \n \n---"}, {"id": "тема-12", "num": "Тема 12", "title": "В. Н. Панин и консервативный поворот в подготовке реформы", "content": "### Личность \n**Виктор Никитич Панин (1801–1874)**: \n- граф; \n- министр юстиции в **1841–1862 гг.**; \n- во время долговременного пребывания на посту министра юстиции оставался \nревностным охранителем дореформенного порядка; \n- слыл бюрократом и формалистом, принципиальным и деятельным консерватором. \n \n### Оценка К. П. Победоносцева \nК. П. Победоносцев характеризовал Панина как полное и яркое воплощение \nниколаевской системы, доведённой до крайней точки, до нелепости; отмечал \nотсутствие в этих чертах «всего человеческого, всего разумного и справедливого». \n \n### Роль в Редакционных комиссиях \n- После смерти **Я. И. Ростовцева** Панин был назначен в **1860 г.** председателем \nРедакционных комиссий. \n- Это привело к **уменьшению наделов** и **увеличению повинностей** крестьян. \n \n### Иллюстративный материал \n- «Портрет Виктора Никитича Панина». Е. И. Ботман, 1875 г."}], "topicCount": 12}, {"id": "math", "num": "02", "name": "Высшая математика", "nameUpper": "ВЫСШАЯ МАТЕМАТИКА", "subtitle": "Конспект лекций по высшей математике", "description": "Линейная алгебра, аналитическая геометрия, матанализ, интегралы и дифференциальные уравнения.", "file": "pdfs/math.pdf", "fileName": "КОНСПЕКТ ЛЕКЦИЙ ПО ВЫСШЕЙ МАТЕМАТИКЕ.pdf", "tag": "Конспект лекций", "topics": [{"id": "глава-i", "num": "Глава I", "title": "ЭЛЕМЕНТЫ ЛИНЕЙНОЙ АЛГЕБРЫ", "content": "## §1. Матрицы \n \nМатрица A = (a_ij) размера m×n — таблица чисел из m строк и n столбцов. \n \nОсновные типы матриц: квадратная, единичная E, нулевая, диагональная, \nтреугольная. \n \nОперации: сложение, умножение на число, транспонирование A^T, умножение \nматриц. \n \nУмножение матриц: \n \n(AB)_ij = ∑(k=1..n) a_ik · b_kj \n \nУмножение возможно, если число столбцов A равно числу строк B. \n \nПример: \n \n[[1, 2], [3, 4]] · [[5, 6], [7, 8]] = [[19, 22], [43, 50]] \n \n## §2. Определители \n \nОпределитель — числовая характеристика квадратной матрицы. \n \nДля матрицы 2×2: \n \ndet [[a, b], [c, d]] = a·d − b·c \n \nДля матрицы 3×3 применяется разложение по строке или столбцу: \n \ndet A = a11·M11 − a12·M12 + a13·M13 \n \nСвойства: \n \ndet(A^T) = det A \n \ndet(A·B) = det A · det B \n \nЕсли строки или столбцы линейно зависимы, то det A = 0. \n \nПример: \n \ndet [[2, 1], [3, 4]] = 2·4 − 1·3 = 5 \n \n## §3. Невырожденные матрицы \n \nМатрица невырождена, если det A ≠ 0. \n \nОбратная матрица: \n \nA⁻¹ = (1/det A) · adj A \n \nA·A⁻¹ = E \n \nДля матрицы 2×2: \n \n[[a, b], [c, d]]⁻¹ = (1/(a·d − b·c)) · [[d, −b], [−c, a]] \n \nПример: \n \n[[2, 1], [3, 4]]⁻¹ = (1/5) · [[4, −1], [−3, 2]] \n \n## §4. Системы линейных уравнений \n \nСистема в матричном виде: \n \nA·X = B \n \nТеорема Кронекера—Капелли: \n \nсистема совместна ⇔ rang A = rang (A|B) \n \nФормулы Крамера при Δ ≠ 0: \n \nx_i = Δ_i / Δ \n \nМетод Гаусса — приведение расширенной матрицы к ступенчатому виду. \n \nОднородная система A·X = 0 имеет ненулевые решения, если det A = 0 или rang A \u003c n. \n \nПример: \n \n2x + y = 5 \n3x + 4y = 6 \n \nΔ = 2·4 − 1·3 = 5 \nΔ_x = 5·4 − 1·6 = 14 \nΔ_y = 2·6 − 5·3 = −3 \n \nx = 14/5, y = −3/5"}, {"id": "глава-ii", "num": "Глава II", "title": "ЭЛЕМЕНТЫ ВЕКТОРНОЙ АЛГЕБРЫ", "content": "## §5. Векторы \n \nВектор a = (a_x, a_y, a_z). \n \nМодуль вектора: \n \n|a| = √(a_x² + a_y² + a_z²) \n \nНаправляющие косинусы: \n \ncos α = a_x / |a| \ncos β = a_y / |a| \ncos γ = a_z / |a| \n \nПроекция вектора на ось l: \n \nпр_l a = |a| · cos φ \n \nПример: \n \na = (1, 2, 2) \n \n|a| = √(1 + 4 + 4) = 3 \n \ncos α = 1/3, cos β = 2/3, cos γ = 2/3 \n \n## §6. Скалярное произведение \n \na·b = |a|·|b|·cos φ = a_x·b_x + a_y·b_y + a_z·b_z \n \nУгол между векторами: \n \ncos φ = (a·b) / (|a|·|b|) \n \nУсловие перпендикулярности: \n \na·b = 0 \n \nПример: \n \na = (1, 2, 0), b = (2, −1, 3) \n \na·b = 1·2 + 2·(−1) + 0·3 = 0 \n \nВекторы перпендикулярны. \n \n## §7. Векторное произведение \n \na×b = \n \n| i j k | \n| a_x a_y a_z | \n| b_x b_y b_z | \n \nМодуль: \n \n|a×b| = |a|·|b|·sin φ \n \nСвойства: \n \na×b = −b×a \n \na×a = 0 \n \ni×j = k, j×k = i, k×i = j \n \nПример: \n \ni×j = k \n \n## §8. Смешанное произведение \n \n(a, b, c) = a·(b×c) = \n \n| a_x a_y a_z | \n| b_x b_y b_z | \n| c_x c_y c_z | \n \nОбъём параллелепипеда: \n \nV = |(a, b, c)| \n \nУсловие компланарности: \n \n(a, b, c) = 0 \n \nПример: \n \n(i, j, k) = 1"}, {"id": "глава-iii", "num": "Глава III", "title": "АНАЛИТИЧЕСКАЯ ГЕОМЕТРИЯ НА ПЛОСКОСТИ", "content": "## §9. Система координат на плоскости \n \nРасстояние между точками: \n \nd = √((x2 − x1)² + (y2 − y1)²) \n \nСередина отрезка: \n \nM = ((x1 + x2)/2; (y1 + y2)/2) \n \nПолярные координаты: \n \nx = r·cos φ \ny = r·sin φ \nr = √(x² + y²) \n \nПример: \n \nРасстояние между (1, 2) и (4, 6): \n \nd = √(9 + 16) = 5 \n \n## §10. Линии на плоскости \n \nОбщее уравнение прямой: \n \nA·x + B·y + C = 0 \n \nУравнение с угловым коэффициентом: \n \ny = k·x + b \n \nУравнение через две точки: \n \n(x − x1)/(x2 − x1) = (y − y1)/(y2 − y1) \n \nУгол между прямыми: \n \ntg φ = |(k2 − k1)/(1 + k1·k2)| \n \nРасстояние от точки (x0; y0) до прямой A·x + B·y + C = 0: \n \nd = |A·x0 + B·y0 + C| / √(A² + B²) \n \nПример: \n \nРасстояние от (0, 0) до 3x + 4y − 10 = 0: \n \nd = |−10| / 5 = 2 \n \n## §11. Линии второго порядка \n \nОкружность: \n \n(x − a)² + (y − b)² = R² \n \nЭллипс: \n \nx²/a² + y²/b² = 1 \n \nГипербола: \n \nx²/a² − y²/b² = 1 \n \nПарабола: \n \ny² = 2·p·x \n \nОбщее уравнение линии второго порядка: \n \nA·x² + B·x·y + C·y² + D·x + E·y + F = 0 \n \nПример: \n \nЭллипс x²/9 + y²/4 = 1 имеет полуоси a = 3, b = 2."}, {"id": "глава-iv", "num": "Глава IV", "title": "АНАЛИТИЧЕСКАЯ ГЕОМЕТРИЯ В ПРОСТРАНСТВЕ", "content": "## §12. Уравнения поверхности и линии в пространстве \n \nПлоскость: \n \nA·x + B·y + C·z + D = 0 \n \nНормальный вектор: \n \nn = (A, B, C) \n \nПлоскость через точку M0(x0; y0; z0): \n \nA·(x − x0) + B·(y − y0) + C·(z − z0) = 0 \n \nРасстояние от точки до плоскости: \n \nd = |A·x0 + B·y0 + C·z0 + D| / √(A² + B² + C²) \n \nПрямая в пространстве: \n \n(x − x0)/l = (y − y0)/m = (z − z0)/n \n \nПараметрические уравнения: \n \nx = x0 + l·t \ny = y0 + m·t \nz = z0 + n·t \n \nУгол между прямой и плоскостью: \n \nsin φ = |A·l + B·m + C·n| / (√(A² + B² + C²) · √(l² + m² + n²)) \n \nОсновные поверхности второго порядка: \n \nЭллипсоид: \n \nx²/a² + y²/b² + z²/c² = 1 \n \nОднополостный гиперболоид: \n \nx²/a² + y²/b² − z²/c² = 1 \n \nДвуполостный гиперболоид: \n \nx²/a² − y²/b² − z²/c² = 1 \n \nЭллиптический параболоид: \n \nx²/a² + y²/b² = 2·z \n \nГиперболический параболоид: \n \nx²/a² − y²/b² = 2·z \n \nКонус: \n \nx²/a² + y²/b² − z²/c² = 0 \n \nПример: \n \nРасстояние от точки (1, 2, 3) до плоскости x + y + z − 6 = 0: \n \nd = |1 + 2 + 3 − 6| / √3 = 0"}, {"id": "глава-v", "num": "Глава V", "title": "ВВЕДЕНИЕ В АНАЛИЗ", "content": "## §13. Множества. Действительные числа \n \nОсновные числовые множества: N, Z, Q, R. \n \nЧисловые промежутки: (a, b), [a, b], [a, b), (a, b]. \n \nОкрестность точки a: \n \nU_ε(a) = (a − ε; a + ε) \n \nПример: \n \nU_0,1(2) = (1,9; 2,1) \n \n## §14. Функция \n \nФункция y = f(x): область определения D(f), множество значений. \n \nСпособы задания: аналитический, табличный, графический. \n \nОсновные характеристики: монотонность, чётность и нечётность, периодичность, \nограниченность. \n \nОбратная функция: x = f⁻¹(y). \n \nСложная функция: f(g(x)). \n \nОсновные элементарные функции: степенная, показательная, логарифмическая, \nтригонометрические, обратные тригонометрические. \n \nПример: \n \ny = √(4 − x²), D(f) = [−2; 2] \n \n## §15. Последовательности \n \nЧисловая последовательность: x_n. \n \nПредел последовательности: \n \nlim (n→∞) x_n = a \n \nМонотонная ограниченная последовательность имеет предел. \n \nЧисло e: \n \ne = lim (n→∞) (1 + 1/n)^n \n \nПример: \n \nlim (n→∞) 1/n = 0 \n \n## §16. Предел функции \n \nПредел функции в точке: \n \nlim (x→a) f(x) = b \n \nОдносторонние пределы: левый и правый. \n \nПредел при x → ∞. \n \nБесконечно большая функция: |f(x)| → ∞. \n \nПример: \n \nlim (x→2) (3x + 1) = 7 \n \n## §17. Бесконечно малые функции \n \nФункция α(x) называется бесконечно малой при x → a, если α(x) → 0. \n \nСвязь: \n \nf(x) = b + α(x) \n \nОсновные теоремы о пределах. \n \nПервый замечательный предел: \n \nlim (x→0) sin x / x = 1 \n \nВторой замечательный предел: \n \nlim (x→∞) (1 + 1/x)^x = e \n \nlim (x→0) (1 + x)^(1/x) = e \n \nПример: \n \nlim (x→0) sin 3x / x = 3 \n \n## §18. Эквивалентные бесконечно малые функции \n \nПри x → 0: \n \nsin x ~ x \ntg x ~ x \nln(1 + x) ~ x \ne^x − 1 ~ x \n1 − cos x ~ x²/2 \n \nЭквивалентные бесконечно малые можно заменять в произведениях и частных. \n \nПример: \n \nlim (x→0) (1 − cos x)/x² = 1/2 \n \n## §19. Непрерывность функций \n \nФункция непрерывна в точке a, если: \n \nlim (x→a) f(x) = f(a) \n \nТочки разрыва: устранимый, первого рода, второго рода. \n \nСвойства функций, непрерывных на отрезке: теоремы Вейерштрасса и Больцано—\nКоши. \n \nПример: \n \nf(x) = 1/x имеет разрыв второго рода в точке x = 0. \n \n## §20. Производная функции \n \nОпределение: \n \nf′(x) = lim (Δx→0) (f(x + Δx) − f(x))/Δx \n \nГеометрический смысл — угловой коэффициент касательной. \n \nМеханический смысл — скорость. \n \nУравнение касательной: \n \ny − y0 = f′(x0)·(x − x0) \n \nУравнение нормали: \n \ny − y0 = −(1/f′(x0))·(x − x0) \n \nПравила дифференцирования: \n \n(u + v)′ = u′ + v′ \n \n(u·v)′ = u′·v + u·v′ \n \n(u/v)′ = (u′·v − u·v′)/v² \n \n(f(g(x)))′ = f′(g(x))·g′(x) \n \nОсновные производные: \n \n(x^n)′ = n·x^(n−1) \n \n(sin x)′ = cos x \n \n(cos x)′ = −sin x \n \n(e^x)′ = e^x \n \n(ln x)′ = 1/x \n \n(tg x)′ = 1/cos²x \n \nПример: \n \n(x²)′ = 2x \n \n## §21. Дифференцирование неявных и параметрически заданных функций \n \nНеявная функция F(x, y) = 0: \n \ny′ = −F_x / F_y \n \nПараметрически заданная функция: \n \nx = x(t), y = y(t) \n \ndy/dx = y′_t / x′_t \n \nПример: \n \nx = t², y = t³ \n \ndy/dx = 3t² / 2t = 3t/2 \n \n## §22. Логарифмическое дифференцирование \n \nДля функции y = u^v: \n \nln y = v·ln u \n \ny′/y = v′·ln u + v·(u′/u) \n \nПример: \n \ny = x^x \n \ny′ = x^x·(ln x + 1) \n \n## §23. Производные высших порядков \n \ny″ = (y′)′ \n \ny^(n) — производная n-го порядка. \n \nМеханический смысл второй производной — ускорение. \n \nПример: \n \ny = x³ \n \ny″ = 6x \n \n## §24. Дифференциал функции \n \ndy = f′(x)·dx \n \nПриближённое вычисление: \n \nΔy ≈ dy \n \nДифференциалы высших порядков: \n \nd^n y = f^(n)(x)·dx^n \n \nПример: \n \n√1,02 ≈ 1 + (1/2)·0,02 = 1,01 \n \n## §25. Исследование функций при помощи производных \n \nТеоремы Ролля, Лагранжа, Коши. \n \nПравило Лопиталя: \n \nlim f(x)/g(x) = lim f′(x)/g′(x) \n \nдля неопределённостей 0/0 и ∞/∞. \n \nВозрастание функции: f′(x) \u003e 0. \n \nУбывание функции: f′(x) \u003c 0. \n \nЭкстремум: f′(x) = 0 или не существует и меняет знак. \n \nВыпуклость вниз: f″(x) \u003e 0. \n \nВыпуклость вверх: f″(x) \u003c 0. \n \nТочка перегиба: f″(x) меняет знак. \n \nНаклонная асимптота: \n \ny = k·x + b \n \nk = lim (x→∞) f(x)/x \n \nb = lim (x→∞) (f(x) − k·x) \n \nПример: \n \ny = x² имеет минимум в точке x = 0; y″ = 2 \u003e 0, график выпукл вниз. \n \n## §26. Формула Тейлора \n \nf(x) = ∑(k=0..n) f^(k)(a)/k! · (x − a)^k + R_n(x) \n \nФормула Маклорена при a = 0: \n \nf(x) = ∑(k=0..n) f^(k)(0)/k! · x^k + R_n(x) \n \nПример: \n \ne^x ≈ 1 + x + x²/2 при малых x."}, {"id": "глава-vi", "num": "Глава VI", "title": "КОМПЛЕКСНЫЕ ЧИСЛА", "content": "## §27. Понятие и представления комплексных чисел \n \nz = a + b·i, где i² = −1. \n \nГеометрическое изображение — точка (a, b). \n \nФормы записи: \n \nz = a + b·i \n \nz = r·(cos φ + i·sin φ) \n \nz = r·e^(iφ) \n \nМодуль: \n \nr = |z| = √(a² + b²) \n \nАргумент: \n \nφ = arg z \n \nПример: \n \n1 + i = √2·(cos π/4 + i·sin π/4) \n \n## §28. Действия над комплексными числами \n \nСложение: \n \n(a + b·i) + (c + d·i) = (a + c) + (b + d)·i \n \nВычитание: \n \n(a + b·i) − (c + d·i) = (a − c) + (b − d)·i \n \nУмножение: \n \n(a + b·i)·(c + d·i) = (a·c − b·d) + (a·d + b·c)·i \n \nДеление: \n \nz1/z2 = z1·(сопряжённое z2) / |z2|² \n \nИзвлечение корней: \n \nz^(1/n) = r^(1/n)·(cos((φ + 2πk)/n) + i·sin((φ + 2πk)/n)) \n \nk = 0, 1, …, n−1 \n \nПример: \n \n(1 + i)² = 2i \n \n√(−1) = ±i"}, {"id": "глава-vii", "num": "Глава VII", "title": "НЕОПРЕДЕЛЁННЫЙ ИНТЕГРАЛ", "content": "## §29. Неопределённый интеграл \n \n∫ f(x) dx = F(x) + C, где F′(x) = f(x) \n \nСвойства: \n \n∫ (f + g) dx = ∫ f dx + ∫ g dx \n \n∫ c·f dx = c·∫ f dx \n \nТаблица основных интегралов: \n \n∫ x^n dx = x^(n+1)/(n+1) + C, n ≠ −1 \n \n∫ dx/x = ln|x| + C \n \n∫ e^x dx = e^x + C \n \n∫ a^x dx = a^x/ln a + C \n \n∫ sin x dx = −cos x + C \n \n∫ cos x dx = sin x + C \n \n∫ dx/cos²x = tg x + C \n \n∫ dx/sin²x = −ctg x + C \n \n∫ dx/(1 + x²) = arctg x + C \n \n∫ dx/√(1 − x²) = arcsin x + C \n \nПример: \n \n∫ x² dx = x³/3 + C \n \n## §30. Основные методы интегрирования \n \nМетод непосредственного интегрирования. \n \nМетод подстановки: \n \n∫ f(φ(x))·φ′(x) dx = ∫ f(u) du \n \nМетод интегрирования по частям: \n \n∫ u·dv = u·v − ∫ v·du \n \nПример: \n \n∫ x·e^x dx = x·e^x − e^x + C \n \n## §31. Интегрирование рациональных функций \n \nПравильная рациональная дробь раскладывается на простейшие: \n \nP(x)/Q(x) = ∑ A/(x − a) + ∑ (B·x + C)/(x² + p·x + q) + … \n \nПростейшие дроби интегрируются через логарифмы, арктангенсы и степенные \nфункции. \n \nПример: \n \n∫ dx/(x² − 1) = (1/2)·ln|(x − 1)/(x + 1)| + C \n \n## §32. Интегрирование тригонометрических функций \n \nУниверсальная тригонометрическая подстановка: \n \nt = tg(x/2) \n \nsin x = 2t/(1 + t²) \n \ncos x = (1 − t²)/(1 + t²) \n \ndx = 2 dt/(1 + t²) \n \nДля интегралов типа ∫ sin^m x · cos^n x dx применяются замены и \nтригонометрические преобразования. \n \nПример: \n \n∫ sin x·cos x dx = (1/2)·sin²x + C \n \n## §33. Интегрирование иррациональных функций \n \nКвадратичные иррациональности: выделение полного квадрата, \nтригонометрические и гиперболические подстановки. \n \nДробно-линейная подстановка. \n \nИнтегрирование дифференциального бинома: \n \n∫ x^m·(a + b·x^n)^p dx \n \nПример: \n \n∫ dx/√(1 − x²) = arcsin x + C \n \n## §34. «Берущиеся» и «неберущиеся» интегралы \n \nНе все интегралы выражаются через элементарные функции. \n \nНапример, неберущимися в элементарных функциях являются: \n \n∫ e^(−x²) dx \n \n∫ sin x / x dx \n \nПример: \n \n∫ e^(−x²) dx выражается через функцию ошибок."}, {"id": "глава-viii", "num": "Глава VIII", "title": "ОПРЕДЕЛЁННЫЙ ИНТЕГРАЛ", "content": "## §35. Определённый интеграл как предел интегральной суммы \n \n∫[a;b] f(x) dx = lim (λ→0) ∑(i=1..n) f(ξ_i)·Δx_i \n \nПример: \n \n∫[0;1] x dx = 1/2 \n \n## §36. Геометрический и физический смысл определённого интеграла \n \nГеометрический смысл — площадь криволинейной трапеции. \n \nФизический смысл — работа переменной силы, путь при переменной скорости. \n \nПример: \n \nПлощадь под графиком y = x на отрезке [0; 1] равна 1/2. \n \n## §37. Формула Ньютона—Лейбница \n \n∫[a;b] f(x) dx = F(b) − F(a) \n \nПример: \n \n∫[0;1] x² dx = 1/3 \n \n## §38. Основные свойства определённого интеграла \n \nЛинейность: \n \n∫[a;b] (f + g) dx = ∫[a;b] f dx + ∫[a;b] g dx \n \n∫[a;b] c·f dx = c·∫[a;b] f dx \n \nАддитивность: \n \n∫[a;b] f dx = ∫[a;c] f dx + ∫[c;b] f dx \n \nОценки интеграла и теорема о среднем. \n \nПример: \n \n∫[0;1] (2x + 1) dx = 2 \n \n## §39. Вычисление определённого интеграла \n \nЗамена переменной. \n \nИнтегрирование по частям. \n \nДля чётной функции: \n \n∫[−a;a] f(x) dx = 2·∫[0;a] f(x) dx \n \nДля нечётной функции: \n \n∫[−a;a] f(x) dx = 0 \n \nПример: \n \n∫[−1;1] x³ dx = 0 \n \n## §40. Несобственные интегралы \n \nНесобственный интеграл I рода: \n \n∫[a;∞) f(x) dx = lim (b→∞) ∫[a;b] f(x) dx \n \nНесобственный интеграл II рода: \n \n∫[a;b] f(x) dx = lim (ε→0) ∫[a+ε;b] f(x) dx \n \nПример: \n \n∫[1;∞) dx/x² = 1 \n \n## §41. Геометрические и физические приложения определённого интеграла \n \nПлощадь плоской фигуры: \n \nS = ∫[a;b] (f(x) − g(x)) dx \n \nДлина дуги плоской кривой: \n \nL = ∫[a;b] √(1 + (y′)²) dx \n \nОбъём тела вращения: \n \nV = π·∫[a;b] y² dx \n \nПлощадь поверхности вращения: \n \nS = 2π·∫[a;b] y·√(1 + (y′)²) dx \n \nМеханические приложения: масса, центр масс, моменты. \n \nПример: \n \nОбъём шара радиуса R: \n \nV = π·∫[−R;R] (R² − x²) dx = (4/3)·π·R³ \n \n## §42. Приближённое вычисление определённого интеграла \n \nФормула прямоугольников: \n \n∫[a;b] f(x) dx ≈ h·∑ f(x_i) \n \nФормула трапеций: \n \n∫[a;b] f(x) dx ≈ (h/2)·(f(a) + 2·∑ f(x_i) + f(b)) \n \nФормула Симпсона: \n \n∫[a;b] f(x) dx ≈ (h/3)·(f(a) + 4·∑ f(x_(2i−1)) + 2·∑ f(x_(2i)) + f(b)) \n \nПример: \n \n∫[0;1] x² dx ≈ 1/3 по формуле Симпсона при n = 2."}, {"id": "глава-ix", "num": "Глава IX", "title": "ФУНКЦИИ НЕСКОЛЬКИХ ПЕРЕМЕННЫХ", "content": "## §43. Функции двух переменных \n \nz = f(x, y) \n \nОбласть определения, предел, непрерывность. \n \nСвойства функций, непрерывных в ограниченной замкнутой области: \nограниченность, достижение максимума и минимума. \n \nПример: \n \nz = √(1 − x² − y²), область определения: x² + y² ≤ 1. \n \n## §44. Производные и дифференциалы функции нескольких переменных \n \nЧастные производные первого порядка: \n \nz_x = lim (Δx→0) (f(x + Δx, y) − f(x, y))/Δx \n \nz_y = lim (Δy→0) (f(x, y + Δy) − f(x, y))/Δy \n \nПолный дифференциал: \n \ndz = z_x·dx + z_y·dy \n \nПроизводная сложной функции: \n \ndz/dt = z_x·x′_t + z_y·y′_t \n \nНеявная функция F(x, y, z) = 0: \n \nz_x = −F_x / F_z \n \nz_y = −F_y / F_z \n \nПример: \n \nz = x²·y \n \nz_x = 2xy, z_y = x² \n \ndz = 2xy·dx + x²·dy \n \n## §45. Касательная плоскость и нормаль к поверхности \n \nКасательная плоскость: \n \nz − z0 = z_x(x0, y0)·(x − x0) + z_y(x0, y0)·(y − y0) \n \nНормаль: \n \n(x − x0)/z_x = (y − y0)/z_y = (z − z0)/(−1) \n \nПример: \n \nДля z = x² + y² в точке (1, 1): \n \nz_x = 2, z_y = 2 \n \nz − 2 = 2·(x − 1) + 2·(y − 1) \n \n## §46. Экстремум функции двух переменных \n \nНеобходимое условие: \n \nz_x = 0, z_y = 0 \n \nОбозначения: \n \nA = z_xx, B = z_xy, C = z_yy \n \nD = A·C − B² \n \nЕсли D \u003e 0: \n \nA \u003c 0 — максимум \n \nA \u003e 0 — минимум \n \nЕсли D \u003c 0 — экстремума нет. \n \nНаибольшее и наименьшее значения функции в замкнутой области ищут внутри \nобласти и на её границе. \n \nПример: \n \nz = x² + y² имеет минимум в точке (0, 0)."}, {"id": "глава-x", "num": "Глава X", "title": "ДИФФЕРЕНЦИАЛЬНЫЕ УРАВНЕНИЯ", "content": "## §47. Общие сведения о дифференциальных уравнениях \n \nДифференциальное уравнение связывает x, y, y′, y″, … . \n \nПорядок уравнения — максимальный порядок производной. \n \nОбщее решение содержит столько произвольных постоянных, каков порядок \nуравнения. \n \nЗадача Коши — нахождение решения по начальным условиям. \n \nПример: \n \ny′ = 2x ⇒ y = x² + C \n \n## §48. Дифференциальные уравнения первого порядка \n \nУравнения с разделяющимися переменными: \n \ny′ = f(x)·g(y) \n \n∫ dy/g(y) = ∫ f(x) dx \n \nОднородные уравнения: \n \ny′ = f(y/x) \n \nЗамена: y = u·x \n \nЛинейные уравнения: \n \ny′ + P(x)·y = Q(x) \n \nРешение: \n \ny = e^(−∫P dx)·(∫ Q·e^(∫P dx) dx + C) \n \nУравнение Бернулли: \n \ny′ + P(x)·y = Q(x)·y^n \n \nУравнение в полных дифференциалах: \n \nM dx + N dy = 0, если M_y = N_x \n \nУравнения Лагранжа и Клеро. \n \nПример: \n \ny′ = x·y \n \ndy/y = x dx \n \nln|y| = x²/2 + C \n \n## §49. Дифференциальные уравнения высших порядков \n \nОсновные понятия. \n \nУравнения, допускающие понижение порядка. \n \nЛинейные дифференциальные уравнения высших порядков. \n \nЛинейные однородные ДУ второго порядка: \n \ny″ + p·y′ + q·y = 0 \n \nОбщее решение строится через фундаментальную систему решений. \n \nПример: \n \ny″ = 0 ⇒ y = C1·x + C2 \n \n## §50. Интегрирование ДУ второго порядка с постоянными коэффициентами \n \nХарактеристическое уравнение: \n \nk² + p·k + q = 0 \n \nКорни: \n \n1) k1 ≠ k2: \n \ny = C1·e^(k1·x) + C2·e^(k2·x) \n \n2) k1 = k2 = k: \n \ny = (C1 + C2·x)·e^(k·x) \n \n3) k = α ± iβ: \n \ny = e^(α·x)·(C1·cos βx + C2·sin βx) \n \nДля ЛОДУ n-го порядка решение строится аналогично по корням \nхарактеристического многочлена. \n \nПример: \n \ny″ − y = 0 \n \nk² − 1 = 0 \n \ny = C1·e^x + C2·e^(−x) \n \n## §51. Линейные неоднородные дифференциальные уравнения \n \nОбщее решение: \n \ny = y_одн + y_част \n \nМетод вариации произвольных постоянных. \n \nДля правой части специального вида частное решение ищут с учётом резонанса. \n \nПример: \n \ny″ + y = x \n \ny = C1·cos x + C2·sin x + x \n \n## §52. Системы дифференциальных уравнений \n \nНормальная система: \n \ndx_i/dt = f_i(t, x1, …, xn) \n \nЛинейные системы с постоянными коэффициентами решают через собственные \nзначения матрицы. \n \nПример: \n \nx′ = y, y′ = −x \n \nx = C1·cos t + C2·sin t"}, {"id": "глава-xi", "num": "Глава XI", "title": "ДВОЙНЫЕ И ТРОЙНЫЕ ИНТЕГРАЛЫ", "content": "## §53. Двойной интеграл \n \n∬_D f(x, y) dx dy = lim ∑ f(x_i, y_i)·ΔS_i \n \nГеометрический смысл — объём цилиндрического тела. \n \nФизический смысл — масса пластины. \n \nВ декартовых координатах: \n \n∬_D f dx dy = ∫[a;b] dx ∫[y1(x);y2(x)] f(x, y) dy \n \nВ полярных координатах: \n \ndx dy = r·dr·dφ \n \n∬_D f dx dy = ∫[α;β] dφ ∫[r1(φ);r2(φ)] f(r·cos φ, r·sin φ)·r dr \n \nПриложения: \n \nПлощадь: \n \nS = ∬_D dx dy \n \nОбъём, масса, моменты. \n \nПример: \n \nПлощадь круга x² + y² ≤ R²: \n \nS = ∫[0;2π] dφ ∫[0;R] r dr = π·R² \n \n## §54. Тройной интеграл \n \n∭_V f(x, y, z) dx dy dz \n \nВ декартовых координатах: \n \n∭_V f dV = ∫[a;b] dx ∫[y1(x);y2(x)] dy ∫[z1(x,y);z2(x,y)] f dz \n \nЦилиндрические координаты: \n \ndV = r·dr·dφ·dz \n \nСферические координаты: \n \ndV = ρ²·sin θ·dρ·dθ·dφ \n \nОбъём: \n \nV = ∭_V dV \n \nПример: \n \nОбъём шара радиуса R: \n \nV = ∫[0;2π] dφ ∫[0;π] sin θ dθ ∫[0;R] ρ² dρ = (4/3)·π·R³ \n \n--- \n \n# КОНЕЦ КОНСПЕКТА \n \nДля экспорта в PDF: скопируйте текст, вставьте в Word или Google Docs, при \nнеобходимости вставьте разрывы страниц в отмеченных местах, выберите шрифт \nTimes New Roman или DejaVu Sans и сохраните как PDF."}], "topicCount": 11}, {"id": "russian", "num": "03", "name": "Русский язык", "nameUpper": "РУССКИЙ ЯЗЫК", "subtitle": "Культура речи и риторика", "description": "Нормы речи, риторика, функциональные стили, редактирование и оформление текстов.", "file": "pdfs/russian.pdf", "fileName": "русс (1).pdf", "tag": "Практика", "topics": [{"id": "тема-1", "num": "Тема 1", "title": "Русский язык и культура речи. Нормативный аспект. Словари", "content": "Практика: занятие 1 \nПлан: предмет курса; три аспекта культуры речи; варианты языковых единиц; правила \nупотребления; единицы за рамками литературного языка; типы ортологических словарей. \nЦель: научиться контролировать соответствие устной и письменной речи норме современного \nрусского литературного языка; получить навык работы с ортологическими словарями. \nПредмет курса. Курс имеет три цели: \n1. научить говорить правильно — употреблять языковые единицы в соответствии с \nтребованиями ортологии — науки о правильности речи; \n2. научить говорить выразительно — составлять текст в соответствии с требованиями \nриторики — науки о выразительной речи; \n3. научить выбору языковых средств научного и официально-делового стилей и правилам \nсоздания текстов: конспектов, рефератов, докладов, курсовых, заявлений, объяснительных \nзаписок, резюме, деловых писем. \nКлючевые понятия: \n• Современный русский язык — язык XIX—XXI вв. \n• Литературный язык — язык в нормированной, образцовой разновидности. \n• Культура речи — владение нормами литературного языка в устной и письменной форме, \nпри котором осуществляется выбор и организация языковых средств, позволяющих в \nопределённой ситуации общения и при соблюдении этики общения обеспечить \nнеобходимый эффект в достижении задач коммуникации. \nТри аспекта культуры речи: \n1. Нормативный — владение языковыми нормами. \n2. Коммуникативный — точность, понятность, лаконичность, выразительность речи. \n3. Этический — владение нормами языкового поведения, принятыми в обществе. \nЯзыковая норма — совокупность явлений, разрешённых системой языка, отражённых и \nзакреплённых в речи носителей языка и обязательных для всех владеющих литературным языком \nв определённый период. \nЧтобы речь была правильной, необходимо: \n1. знать, какие единицы могут иметь ненормативные варианты; \n2. соблюдать правила употребления языковых единиц; \n3. знать единицы за рамками литературного языка и не употреблять их в деловом и научном \nобщении. \nВарианты языковых единиц: \n• орфоэпические — различия в произношении звуков; \n• акцентологические — различия в месте ударения; \n• морфологические — различия в морфемах: корнях, суффиксах, префиксах, окончаниях; \n• синтаксические — различия в сочетании с другими словами. \nОдин вариант — главный, нормативный; другие — дополнительные: допустимые, не \nрекомендуемые, недопустимые. Главный вариант нужно запоминать. Варианты создают \nорфоэпические, акцентологические, морфологические, синтаксические трудности; отдельно \nвыделяются лексические трудности — нарушения правил употребления слов и фразеологизмов. \nПравила использования языковых единиц. Недостаточно знать, какая единица соответствует \nнорме; нужно знать правила её употребления. Пример: слово способный нормативно, но в \nпредложении «Он совсем не способный к гуманитарным наукам» употреблено неверно. \nПравила делятся на: \n• лексические: употребление заимствованных слов, неологизмов, паронимов; \nповторяющихся слов; многозначных слов и омонимов; устойчивых словосочетаний; \n• морфологические: употребление прилагательных, местоимений, деепричастий; \n• синтаксические: согласование подлежащего и сказуемого; согласование определения и \nопределяемого слова; соединение однородных членов; использование придаточных; \nперевод прямой речи в косвенную. \nЕдиницы за рамками литературного языка: территориальные и профессиональные диалектизмы; \nжаргонизмы и арготизмы; просторечная лексика и лексика сниженного употребления. \nОртологические словари. Словари делятся на лингвистические (описывают слова: формы, \nзначение, ударение, правописание) и энциклопедические (описывают понятия, вещи, реалии). \nОртологические словари — специальные нормативные словари трудных случаев русского языка; \nих называют словарями трудностей русского языка, словарями правильности русской речи. В \nматериале указано, что выделяют 4 типа ортологических словарей, но перечень в \nпредоставленном фрагменте не приведён. Ортологические словари устаревают через 10—15 лет. \nЛекционное дополнение: лекция 1 \nЯзык — система знаков для получения, накопления и передачи информации; средство общения, \nвозникающее и развивающееся вместе с обществом. В языке отражаются культура и традиции \nнарода. \nФункции языка: когнитивная (познавательная); коммуникативная; эмоциональная \n(экспрессивная, волюнтативная); аккумулятивная. \nЛитературный язык — письменная форма языка, строящаяся по определённым нормам. Нормы \nязыка — правила образования и употребления слов и грамматических конструкций: \nорфоэпические, лексические, грамматические (морфологические и синтаксические), \nорфографические. \nНе относятся к литературному языку: диалекты, жаргон, просторечие. \nФункциональный стиль — разновидность литературного языка, обслуживающая определённую \nсферу общественной жизни. Пять стилей: научный, публицистический, официально-деловой, \nхудожественный, разговорный. \nМесто русского языка: русский входит в восточнославянскую подгруппу славянской группы \nиндоевропейской семьи. Ближайшие языки — белорусский и украинский. Русский — \nгосударственный язык РФ, язык межнационального общения СНГ, один из шести официальных \nязыков ООН; по распространённости — пятое место в мире. \nСовременный русский язык: в узком смысле — язык конца XX — начала XXI в.; в широком — язык \n«от Пушкина до наших дней». В основе — древнерусский язык, выделившийся к VII в. н. э.; \nфонетическая система формируется на базе московского диалекта в XVII — начале XVIII в. М. В. \nЛомоносов написал первую «Российскую грамматику»; А. С. Пушкин объединил народный и \nлитературный язык и считается создателем русского национального языка. \nЛекционное дополнение: лекция 4. Словари \nЛексикография — область языкознания, изучающая принципы создания словарей, их устройство и \nиспользование. Теоретическая лексикография разрабатывает типологию словарей, принципы \nотбора материала и способы описания единиц; практическая — собирает и анализирует материал, \nсоставляет словарные статьи, редактирует и обновляет словари. \nЭнциклопедические словари описывают предметы, явления, события, персоналии; \nлингвистические — языковые единицы: значения, формы, произношение, происхождение, \nупотребление. Пример различия: СТОЛИЦА в энциклопедическом словаре — функции города, \nисторические и географические сведения; в лингвистическом — значение слова, ударение, \nграмматические характеристики. \nОснования классификации словарей: количество языков (одноязычные, двуязычные, \nмногоязычные); состав словника (общеязыковые, диалектные, жаргонные, словари языка автора \nили текста); аспект описания (толковые, орфографические, этимологические, грамматические и \nдр.); расположение материала (алфавитные, гнездовые, идеографические, обратные). Печатная и \nэлектронная формы — способы представления, а не отдельные лингвистические типы. \nТолковые словари: В. И. Даль «Толковый словарь живого великорусского языка»; под ред. Д. Н. \nУшакова «Толковый словарь русского языка» в 4 т.; С. И. Ожегов, Н. Ю. Шведова «Толковый словарь \nрусского языка»; под ред. А. П. Евгеньевой «Словарь русского языка» в 4 т. (МАС). При \nсопоставлении толкований учитывают время создания, объём и нормативную установку словаря. \nСловарь Даля: первое издание — 1863–1866; объединены литературная и диалектная лексика, \nпословицы, сведения о народной культуре; материал организован преимущественно по \nгнездовому принципу. Словарь — источник по истории языка и культуры; современную норму \nпроверяют по актуальным нормативным изданиям."}, {"id": "тема-2", "num": "Тема 2", "title": "Начальный этап подготовки к выступлению", "content": "План: предмет риторики и виды красноречия; последовательность подготовки; выбор темы и \nназвания информативной и убеждающей речи; сбор материала; библиотечно-библиографические \nзнания; методика поиска материала. \nЦель: ознакомиться с этапами подготовки к публичному выступлению; научиться выбирать \nназвание; овладеть приёмами сбора материала. \nРиторика — ораторское искусство, искусство говорить красиво и убедительно. \nВиды красноречия: монологическое и диалогическое; эмоциональное и рациональное; \nсоциально-политическое, академическое, социально-бытовое, судебное, богословско-церковное; \nинформативное и убеждающее. Академическое красноречие: собственно академическое, \nвузовское, школьное. Жанры академического красноречия: лекция, научный доклад, научное \nсообщение, научный обзор. \nПоследовательность подготовки: \n1. выбор темы и формулирование рабочего названия; \n2. сбор материала; \n3. составление рабочего плана; \n4. написание основной части с уточнением плана; \n5. написание вступления и заключения; \n6. редактирование; \n7. запоминание основного плана; \n8. подготовка произнесения: чтение вслух на время, перед зеркалом, запись на магнитофон. \nПо Х. Леммерману: сбор материала → отбор и организация → обдумывание → первая редакция \nключевых слов → стилистическое оформление главной части → вступление и заключение → \nобщий контроль → вторая редакция ключевых слов → мысленное освоение → риторическое \nосвоение. \nДля коротких деловых сообщений: выбор темы и названия → сбор материала → рабочий план → \nвведение и заключение → краткий просмотр целого для проверки логики, достижения целей и \nрасчёта времени. Чтение вслух одной страницы печатного текста занимает в среднем 2 мин. \nИнформативное выступление сообщает новые факты и теоретические положения, не \nнуждающиеся в доказательстве. Убеждающее доказывает истинность или ложность тезиса. \nНазвание речи должно: быть ясным, чётким, кратким; отражать содержание; привлекать \nвнимание. Не должно: содержать общих формулировок; быть длинным и излишне \nнаукообразным. \nСбор материала. У книги есть «паспорт» — справочный аппарат: библиографическое описание и \nаннотация. Библиографическое описание включает: фамилию и инициалы автора; название; место \nиздания; издательство; год; общее количество страниц. Аннотация отвечает на вопросы: для кого \nкнига? о чём она? \nПоиск в библиотеке: книги известного названия или авторского коллектива — в алфавитном \nкаталоге; книги по теме — в систематическом каталоге; журналы — в каталоге периодических \nизданий; статьи — в библиографических картотеках и пособиях. Библиография — область \nинформационной деятельности по удовлетворению потребностей в библиографической \nинформации о произведениях печати."}, {"id": "тема-3", "num": "Тема 3", "title": "Работа над основной частью выступления", "content": "План: структура речи и цели основной части; способы изложения; функционально-смысловые \nтипы речи; средства логических связей; виды планов. \nЦель: научиться работать над композицией выступления и логикой изложения. \nСтруктура выступления: вступление, основная часть, заключение. \nЦели основной части: сформулировать общие положения; сообщить новую информацию; \nпоследовательно разъяснить выдвинутые положения; доказать их правильность; подвести \nслушателей к выводам. \nСначала составляется рабочий план, в котором определяется последовательность изложения \nосновных вопросов — композиция текста. Основное требование к композиции — логическая \nпоследовательность и стройность изложения. \nОпределения: композиция текста — структура текста: строение, расположение и соотношение \nсоставных частей; план текста — краткое письменное отображение композиции; способ \nизложения — метод построения текста заданной композиции. \nСпособы изложения: \n• индуктивный — от частного к общему; \n• дедуктивный — от общего к частному, от тезиса к доказательствам; \n• метод аналогии — от частного к частному, переход от известного к новому на основе \nсопоставления; \n• ступенчатый — последовательное изложение одной темы за другой без возврата; \n• исторический — в хронологической последовательности; разновидность ступенчатого; \n• концентрический — расположение материала вокруг главной проблемы, переход от \nобщего к конкретному. \nФункционально-смысловые типы речи: \n• описание — словесное изображение: признак₁ + признак₂ + признак₃…; \n• повествование — рассказ о событиях: событие₁ + событие₂ + событие₃…; \n• рассуждение — изложение, разъяснение и подтверждение мысли: суждение₁ + суждение₂ \n+ суждение₃… \nЛогические связи. Лексические средства: вначале, прежде всего, затем; однако, между тем, \nтем не менее; следовательно, поэтому, кроме того; прежде чем перейти к…, обратимся к…; \nитак, таким образом, значит, в заключение отметим. Также используются местоимения, \nприлагательные и причастия: данный, этот, указанный, названный, такой, подобный. \nСинтаксические средства — особенности построения предложений. Типы связи предложений: \nпоследовательная (исходная часть → сообщаемая часть) и параллельная (несколько \nпредложений по одной модели). \nВиды планов: назывной (назывные предложения, опорные слова); вопросный (вопросы); \nтезисный (краткие тезисы в одном-двух предложениях); цитатный (цитаты из текста). Тезисный и \nцитатный — разные виды: тезисный не предполагает прямого цитирования. В рабочий план \nвключаются слова-связки, формулировки положений, примеры, факты, цифры."}, {"id": "тема-4", "num": "Тема 4", "title": "Аргументация в основной части убеждающего выступления. Вступление и заключение", "content": "План: выбор аргументации для убеждающей речи; составление вступительной и заключительной \nчасти. \nЦель: научиться оценивать доказательность выступления, избегать бездоказательных заявлений, \nэффектно начинать и заканчивать выступление. \nТезис — мысль или положение, истинность которого требуется доказать. Правила: тезис должен \nбыть ясным и точно определённым; оставаться тождественным на протяжении доказательства; не \nсодержать логического противоречия; не противоречить ранее высказанным суждениям по \nвопросу; быть обоснованным фактами; не быть очевидным; определять весь ход доказательства \nтак, чтобы было доказано именно то, что требовалось. \nАргументы: сильные — не вызывают критики, их невозможно опровергнуть; слабые — могут \nвызвать сомнения; несостоятельные — позволяют разоблачить, дискредитировать соперника. \nСила аргументов определяется с точки зрения слушателя-оппонента, а не выступающего. \nВступление. Цели: установить контакт с аудиторией, вызвать расположение и доверие; \nзаинтересовать; подготовить к восприятию; обосновать постановку вопроса. Начало — короткое, \nне более 1/8 объёма речи, динамичное; первые слова — обращение к слушателям. \nПриёмы начала: сразу к изложению дела; выразить чувства по поводу вопроса; задать вопрос; \nсделать замечание, затрагивающее интересы; комплимент; история, потрясающий факт; случай из \nжизни; цитата, пословица; показать вещь; образ, символ, аллегория. Нельзя: извиняться за \nнедостаточную подготовку; начинать с шутки, если аудитория незнакома или выступающий \nнеуверен. \nПо Х. Леммерману: способ подкрепления; способ повода, связанного с содержанием \n(происшествие, сравнение, пережитое событие, анекдот, неожиданный вопрос); способ \nпобуждения к размышлению (проблема и вопросы); прямой способ — переход к сути. \nЗаключение. Цели: суммировать сказанное; способствовать запоминанию основных положений; \nсделать выступление менее официальным; повысить убедительность дополнительными \nсильными аргументами; вновь привлечь внимание к проблеме; повысить значимость; призвать к \nвыполнению задач. Концовка короткая, продуманная, записанная и отрепетированная. \nПриёмы конца: резюме; призыв к действию, пожелание; комплимент; шутка; стихи; цитата; \nкульминация; образ, символ, аллегория; потрясающий факт. Нельзя: «это всё, что я хотел сказать», \n«вот и всё»; лишние, не работающие на цель слова."}, {"id": "тема-5", "num": "Тема 5", "title": "Окончательное редактирование: лаконичность, точность, понятность (часть 1)", "content": "План: правила написания лаконичных речей; лексические ошибки: тавтология, плеоназм; правила \nточных речей; предварительное редактирование. \nЦель: повысить лаконичность, точность, понятность речи. \nЛаконичность. После написания текста нужно просмотреть его в целом и выявить: несоответствия \nрабочему плану; случайные смысловые повторы; лексические повторы — тавтологию и плеоназм. \nТавтология: 1) тождесловие, повторение сказанного другими словами, не вносящее нового: \nАвторский стиль — это стиль автора; 2) повторение однокоренных слов: Крайне важным \nусловием для удачного заключения является удачный выбор момента… \nПлеоназм — многословие, выражение с одинаковыми по значению и излишними словами: \nкаждая секунда времени, своя автобиография. \nТочность. Чтобы речь была точной, необходимо: избегать двусмысленности (многозначные слова \nдолжны прочитываться однозначно; слова и фразеологизмы — употребляться в присущих им \nзначениях); уточнять по словарям значения заимствованных слов, неологизмов, паронимов; \nизбегать необоснованного употребления неологизмов и заимствований или пояснять их; \nобращать внимание на сочетаемость слов и фразеологизмов. В научной речи: чётко определять \nбазовые и новые термины; общие для ряда наук термины использовать только в значении, \nпринятом для данной науки. \nТермины: заимствование — иноязычное слово; неологизм — новое, недавно появившееся слово \nили выражение; многозначные слова — слова, имеющие два и более лексических значения."}, {"id": "тема-6", "num": "Тема 6", "title": "Окончательное редактирование: паронимы (часть 2)", "content": "План: уточнение значений слов-паронимов; предварительное редактирование текста. \nЦель: повысить точность и понятность речи. \nПаронимия — явление, когда два слова близки по произношению, но имеют разные значения и \nявляются одной частью речи — преимущественно существительным, прилагательным, наречием \nили глаголом. Для паронимов нередко характерно родство корней. \nПаронимы смешиваются в речи из-за сходного звучания и иногда близости значений. Главная \nпричина ошибок — недостаточно твёрдое знание значения одного или обоих слов. \nВиды паронимов: префиксальные (приставочные), суффиксальные, корневые. Наиболее часто \nвстречаются суффиксальные; большая часть — прилагательные. Активно развивается группа \nприлагательных с суффиксами -(и)ческ- // -(и)чн-, -ск- // -н-. Значения паронимов уточняют по \nспециальным словарям паронимов (например, О. В. Вишняковой, Н. П. Колесникова). \nЗначения суффиксов: -(и)ческ- — «являющийся…, отражающий…»; -(и)чн- — «содержащий \nэлементы…»: автобиографический / автобиографичный; -н- — «относящийся к…, основанный \nна…»; -ск- — «принадлежащий, свойственный…»: акционерный / акционерский; -лив- — обычно с \nодушевлённым существительным: неудачливый / неудачный; -очн- / -чат- — «сделанный из…»: \nклееночный / клеенчатый. Значение суффикса легче определить в паре паронимов. \nПрактика: соотнесение паронимов и значений; объяснение словосочетаний (автобиографический \nрассказ — автобиографичный рассказ; автоматические операции — автоматичные операции; \nакадемическая трактовка — академичная трактовка); подбор определений (бережное / \nбережливое отношение; выборные / выборочные данные; гарантированный / гарантийный \nзаработок); выбор правильного паронима; редактирование текста."}, {"id": "тема-7", "num": "Тема 7", "title": "Работа над выразительностью речи", "content": "План: средства языковой выразительности; уместность использования языковых средств; ошибки, \nкоторых следует избегать. \nЦель: научиться делать выступление запоминающимся. \nСредства выразительности. Используются слова с дополнительными, чаще оценочными \nзначениями: синонимы, антонимы, фразеологизмы, специальные стилистические средства — \nтропы и фигуры речи. Выразительная речь лучше запоминается; информация выразительной речи \nв меньшей степени проверяется слушателями на правдивость. \nСинонимы — слова, близкие или тождественные по значению, выражающие одно понятие, но \nразличающиеся оттенками значения, стилистической окраской или тем и другим: скорый, \nбыстрый, проворный, стремительный. Антонимы — слова с противоположными значениями: \nгордость — стыд, присутствовать — отсутствовать. Фразеологизмы, идиомы — \nустойчивые, обычно образные словосочетания, воспроизводимые как готовая единица: ломать \nголову, валять дурака. \nУместность. Синонимичные слова могут относиться к разным стилям. В научном выступлении \nследует преимущественно использовать оценочно нейтральную лексику. Практика: подбор \nсинонимов и оценок («+» — положительная, «−» — отрицательная, «н» — нейтральная); \nрасположение синонимов по степени интенсивности; выделение слов, создающих \nположительный образ; подбор антонимов; замена фразеологизмов близкими по значению \nсловами; анализ рецензии; замена экспрессивных слов; переписывание рецензии в похвальную; \nредактирование студенческого выступления; изменение фрагмента интервью; составление \nрассказа с положительной или отрицательной оценкой."}, {"id": "тема-8", "num": "Тема 8", "title": "Функциональные стили речи. Научный стиль. Редактирование научного текста", "content": "План: система функциональных стилей; стилеобразующие факторы; языковые средства научного \nстиля; редактирование научного текста: лексический и морфологический аспекты. \nЦель: получить системное представление о функциональных стилях; научиться редактировать \nнаучный текст. \nФункциональные стили речи — разновидности единого литературного языка, создаваемые в \nзависимости от целей и задач общения и различающиеся отбором языковых средств. Пять стилей: \nнаучный, официально-деловой, публицистический, разговорно-обиходный, художественный. \nСтилеобразующие факторы — факторы, задающие параметры текста: лексические, \nграмматические, синтаксические особенности. Основные: сфера, цель, способ общения; \nсущественно влияет жанр. Дополнительно: вид речи, форма речи, способ изложения, \nобъективность, точность, ясность, экспрессивность, стандартизированность, полнота изложения. \nЯзыковые средства научного стиля: \n1. глагольно-именные словосочетания вместо глаголов: дать оценку, провести измерения; \n2. сложные существительные: альфа-частица, государство-участник; \n3. номинативные конструкции: отглагольные существительные, цепочки родительных \nпадежей, предложно-падежных конструкций; \n4. причастные и деепричастные обороты; \n5. вводные слова и конструкции: вероятно, возможно, таким образом; \n6. определённо-личные, неопределённо-личные, безличные предложения; \n7. страдательные конструкции; \n8. сложноподчинённые предложения с придаточными условия, причины, \nопределительными; \n9. сложные предлоги и союзы: в течение, в результате, в соответствии с…, в отличие \nот…, в связи с…, ввиду того что, вследствие того что, после того как, несмотря на то \nчто, как… так и; \n10. бессоюзные сложные предложения. \nПрактика: определить стиль фрагментов и стилеобразующие факторы; подчеркнуть средства \nнаучного стиля; записать синонимичные словосочетания; редактировать научный текст, исправляя \nлексические и морфологические ошибки."}, {"id": "тема-9", "num": "Тема 9", "title": "Диалогическая риторика: спор, дискуссия, полемика, дебаты", "content": "Источник: лекция 9. \nДиалогическая риторика изучает речевое взаимодействие, в котором позиция формируется, \nпроверяется или уточняется в ответ на реплики другого участника. Признаки: множественность \nпозиций; реактивность; совместный результат. Диалог не гарантирует согласия, но создаёт \nпроцедуру проверки позиций. \nДве модели: соревновательная (защитить свою позицию и показать слабость альтернативы; \nглавный вопрос — кто обосновал убедительнее) и кооперативная (совместно исследовать \nпроблему, уточняя понятия и проверяя решения; главный вопрос — какое решение лучше \nвыдерживает проверку). \nФормы речевого спора: \n1. Спор — общее обозначение столкновения позиций; речевое столкновение \nнесовпадающих мнений, участники приводят основания и критикуют альтернативы. Цели: \nпоиск истины, достижение решения, убеждение аудитории или победа над оппонентом. \n2. Дискуссия — совместный поиск обоснованного решения; участники признают право друг \nдруга на позицию, уточняют тезисы и ищут решение, выдерживающее проверку. \n3. Полемика — острая защита позиции и критика противоположной; публичное \nпротивоборство позиций, заострение различий, активная критика доводов, стремление \nукрепить свою точку зрения. Острота допустима только при точности цитирования и \nуважении к личности оппонента. \n4. Дебаты — регламентированное публичное состязание сторон; порядок выступлений, \nвремя, роли и процедура вопросов определяются заранее. \nРазличия форм: \nФорма Ведущая цель Регламент Роль аудитории \nСпор Защитить позицию Различный Слушатель или судья \nДискуссия Найти решение Гибкий Участник совместного поиска \nПолемика Ослабить позицию оппонента Обычно свободный Адресат убеждения \nДебаты Сопоставить стороны публично Строгий Оценивает убедительность \nВыбор формы: нужна выработка решения — дискуссия или модерируемый круглый стол; нужно \nпублично сравнить позиции — дебаты; требуется защита принципиальной позиции — полемика с \nэтическими границами; частное несогласие — краткий спор с уточнением тезиса и оснований. \nНеверно выбранная форма превращает совместное решение в борьбу за победу или размывает \nнеобходимое несогласие. \nПринципы конструктивной дискуссии: ясность тезиса; релевантность доводов; проверяемость \nфактов и цитат; взаимность требований к своей и чужой позиции; корректность — критика \nнаправлена на положение, а не на личность. \nРоли: участник — формулирует позицию, приводит основания, отвечает на вопросы, корректирует \nтезис; отвечает за содержание. Оппонент — проверяет тезис, аргументы и вывод, предлагает \nальтернативу; отвечает за критическую проверку. Модератор — следит за регламентом, \nравенством возможностей и удержанием темы; отвечает за процедуру. Роль оппонента не равна \nроли противника: критика помогает проверить качество позиции. \nТезис — положение, которое участник предлагает принять; должен быть ясным, определённым по \nобъёму и неизменным в пределах одного аргументативного хода. Пример: неясно — \n«Образование нужно менять»; точно — «В бакалаврские программы следует включить \nобязательный курс академического письма». Перед спором полезно согласовать значения \nключевых слов: обязательный, эффективный, доступный, справедливый. \nПроцедура дискуссии: постановка вопроса → формулирование позиций → представление \nоснований → вопросы и возражения → итог (что установлено, что осталось спорным). \nАктивное слушание и перефразирование: отделять содержание позиции от собственной оценки; \nфиксировать ключевой тезис; кратко воспроизводить позицию собеседника нейтральными \nсловами и предлагать для подтверждения. Примеры: «Я правильно понимаю, что вы предлагаете \nизменить только порядок оценки, а не содержание курса?»; «Иначе говоря, для вас главный \nкритерий — доступность курса для работающих студентов?» \nОбщая основа и деэскалация: назвать общую цель; разделить факты и оценки; сузить \nразногласие; снизить эмоциональную температуру. Примеры: «Мы оба хотим, чтобы решение \nбыло выполнимым для студентов»; «Данные о посещаемости установлены; их интерпретация \nразличается»; «Мы спорим не о пользе курса, а о форме его обязательности»; «Предлагаю \nвернуться к критерию, по которому будем сравнивать варианты». \nВопросы и ответы: хороший вопрос проясняет позицию и продвигает обсуждение; плохой — \nподменяет ответ давлением. Детальные типы вопросов в предоставленном фрагменте не \nраскрыты."}, {"id": "тема-10", "num": "Тема 10", "title": "Согласование определяемого слова и определения. Согласование подлежащего и сказуемого", "content": "Практическое занятие 10; файл «занятие 11.pdf».\nЦель: научиться редактировать научный текст (синтаксический аспект). \nСогласование определения и определяемого слова \nI. Определение + существительное с приложением: \n• с неодушевлённым приложением — согласуется по родовому понятию: рассмотренное \nнами вещество оксид серебра; вещество оксид серебра, рассмотренное нами в \nпредыдущем параграфе; \n• с одушевлённым приложением — именем лица — по ближайшему слову: известный \nпрофессор Иванова; профессор Иванова, известная трудами по экономике. \nII. 2, 3, 4 в И. п. + определение + существительное: \n• существительные мужского и среднего рода — определение в Р. п. мн. ч.: два известных \nакадемика; три полученных вещества; \n• определение перед группой «2, 3, 4 + существительное» — И. п. мн. ч.: известные два \nакадемика; полученные три вещества; \n• существительные женского рода — Р. п. / И. п. мн. ч.: две решённых / решённые задачи. \nПримечания: кроме слов добрый, целый, полный: целых два часа, полных два сосуда. \nБолее вероятна форма Р. п. мн. ч., если Р. п. ед. ч. сущ. ≠ И. п. мн. ч.; более вероятна форма \nИ. п. мн. ч., если Р. п. ед. ч. = И. п. мн. ч. \nIII. Определение + однородные определяемые слова: \n• определение относится к каждому — мн. ч. (наиболее характерный для научного стиля \nслучай): металлические втулка и крестовина; поставленные цель и задачи; \n• однородные существительные соединены разделительным союзом (или, либо), \nопределение перед ними — ед. ч. по форме ближайшего: на ближайшем семинаре или \nлекции. \nIV. Два определения + определяемое слово: \n• определяемое слово во мн. ч. (наиболее характерный для научного стиля случай): \nопределения обозначают неоднородные признаки одного явления или признаки разных \nявлений; определения стоят после определяемого слова: синтетический и \nаналитический подходы; \n• определяемое слово в ед. ч.: определения соединены разделительным или \nпротивительным союзом (или, либо, но и др.); определения — местоимения или \nпорядковые числительные: образцы первый и второй. \nСогласование подлежащего и сказуемого в числе \nКолебания наблюдаются, когда подлежащее выражено: 1) словом или сочетанием со значением \nколичества; 2) однородными подлежащими; 3) сочетанием со значением совместности, \nсовместного следования. Чтобы определить число сказуемого, проверяют четыре параметра: \nформу подлежащего; форму определения при подлежащем; форму сказуемого; значение \nподлежащего и сказуемого. \nПодлежащее — собирательное существительное большинство, множество, часть, ряд: \n• без зависимых слов — сказуемое в ед. ч.; \n• \no зависимое слово в Р. п. ед. ч. — возможны колебания; \n• \no зависимое слово в Р. п. мн. ч. — рекомендуемая форма зависит от условий. \nЕд. ч.: подлежащее называет неодушевлённый предмет (часть расчётов не закончена; ряд \nзаданий не выполнен); подлежащее стоит после сказуемого (прибыло большинство делегатов); \nпри собирательном существительном есть согласующееся определение в ед. ч. (остальная часть \nделегатов прибыла позже; этот ряд заданий должен быть выполнен самостоятельно). \nМн. ч.: подлежащее называет одушевлённый предмет, а сказуемое — его активное действие, \nпричём подлежащее перед сказуемым (большинство участников конференции \nзарегистрировались); несколько зависимых слов в Р. п. мн. ч. (большинство делегатов, членов \nоргкомитета и приглашённых уже зарегистрированы); подлежащее перед сказуемым имеет \nпричастный оборот или определительное придаточное со словом который во мн. ч. \n(большинство делегатов, прибывших в наш город, уже зарегистрированы); подлежащее и \nсказуемое оторваны друг от друга; при подлежащем однородные сказуемые; именная часть \nсоставного сказуемого имеет форму мн. ч. (большинство делегатов является иногородними). \nПодлежащее — количественное сочетание с зависимым словом в Р. п.: \n• ед. ч.: подлежащее после сказуемого, особенно в нераспространённом предложении \n(было сделано восемь докладов; не приехало трое докладчиков); со словами пара, \nтройка, десяток, дюжина, сотня, тысяча, миллион, миллиард; с числительным один; со \nсловами полтора, полторы; со словами столько, сколько, много, немного, мало, немало; \nпри словах всего, лишь, только; при обозначении периода времени, меры веса, меры \nпространства; при значении приблизительности; при разделении компонентов; в \nсочетании «по кому-чему» (по две мухи-дрозофилы); \n• мн. ч.: с числительными два, три, четыре (были проведены два опыта; в опытах \nиспользовались две смеси); со словом оба (обе); при согласуемом местоимении в форме \nмн. ч. (эти пять примеров решены; сделаны все семь задач); при другом \nконкретизирующем определении — прилагательном, причастии, причастном обороте, \nопределительном придаточном со словом который (две искомые величины найдены; \nтрое докладчиков, заявленных в программе, не приехали). \nПри подлежащем — сочетании со словом несколько — сказуемое может стоять как в ед. ч., так и \nво мн. ч.; действует то же правило, что и для сочетания «большинство, множество, часть, ряд + Р. \nп. мн. ч.»."}, {"id": "тема-11", "num": "Тема 11", "title": "Правила оформления отдельных видов текстового материала", "content": "Практическое занятие 11; файл «занятие 12.pdf».\nПлан: оформление цитат; библиографии; перечислений; количественных и порядковых \nчислительных; сокращённых слов; таблиц и рисунков. \nЦель: научиться правильно оформлять цитаты, ссылки, перечисления, таблицы и рисунки, \nзаписывать числительные и сокращённые слова. \nВажно: в предоставленном фрагменте даны только план, цель, общее требование проверять \nправильность оформления и перечень ГОСТов. Сами правила оформления цитат, библиографии, \nперечислений, числительных, сокращений, таблиц и рисунков в этом фрагменте не раскрыты. \nГОСТы: ГОСТ 2.105-95 ЕСКД «Общие требования к текстовым документам»; ГОСТ 2.106-96 ЕСКД \n«Текстовые документы»; ГОСТ 7.1-84 «Библиографическое описание документа. Общие \nтребования и правила составления»; ГОСТ 7.32-91 «Отчёт о научно-исследовательской работе. \nСтруктура и правила оформления»."}, {"id": "тема-12", "num": "Тема 12", "title": "Публицистический стиль речи", "content": "Источник: лекция 12. \nСфера: общественная жизнь — политика, экономика, культура, социальные отношения. Задачи: \nсообщать сведения, убеждать аудиторию, влиять на общественное мнение. Адресат — широкая \nаудитория; адресант — журналист, политик, общественный деятель. \nОфициальная и неофициальная речь: официальная — сдержанная, документальная, устойчивые \nобороты и факты, жанры: новостная статья, отчёт, официальное выступление; неофициальная — \nэмоциональная, образная, оценочная лексика, жанры: очерк, фельетон, авторская статья, \nвыступление. Это одна из классификаций; информирование и воздействие сочетаются в разных \nжанрах. \nКлассификации по сфере общения: газетный (очерк, статья, фельетон, репортаж); ораторский \n(публичная речь, выступление на митинге, дебаты); коммуникативный (пресс-конференция, \nтелемост, публичная беседа); телевизионный (информационное сообщение, аналитическая \nпрограмма, диалог в эфире); рекламный (объявление, плакат, лозунг). \nПо задаче текста: аналитический подстиль (статья, комментарий, обозрение, рецензия) — \nобъяснить факты и их связи; художественно-публицистический (очерк, фельетон, памфлет) — \nраскрыть общественную тему через образ; информационный (заметка, репортаж, отчёт, интервью) \n— сообщить о событии. \nЯдро и периферия стиля: ядро — газетные материалы об общественно значимых событиях; \nхудожественная речь — образность очерка и фельетона; научная речь — объяснение понятий в \nнаучно-публицистическом тексте; деловая и разговорная речь — документальность официального \nсообщения и диалогичность публичной дискуссии. \nДоступность и фактическая основа: понятность — общеупотребительная лексика, объяснение \nтерминов; актуальность — связь с событием или проблемой; конкретность — имена, названия, \nдаты, числа, цитаты, указание источников; сжатость — лаконичные формулировки, сокращения, \nаббревиатуры. \nВоздействие и выразительность: обращение к аудитории (вопросы, призывы, повелительное \nнаклонение); оценка (эмоционально окрашенные слова, авторские комментарии); образность \n(тропы, фразеологизмы, языковая игра, отсылки к известным текстам); оформление (фотографии, \nиллюстрации, типографические акценты). Лозунги и слоганы: краткая формула привлекает \nвнимание, выражает позицию или побуждает к действию. Примеры: «Голосуйте за дальнейший \nрасцвет наших городов и сёл!»; «Живи на яркой стороне». \nЛексика: общедоступные термины (инфляция, приватизация, инаугурация); оценочные слова \n(«зарвавшийся чиновник», «журналистская болтовня»), регистр зависит от жанра; конкретные \nобозначения (имена, организации, даты, суммы); клише и штампы («по сообщениям официальных \nисточников», «предвыборный марафон», «ветер перемен»). Переносные значения: \n«политический пейзаж» — обстановка и соотношение общественных сил; спортивная метонимия: \n«на своём паркете». В одном тексте могут встречаться термины, официальные обозначения, \nразговорные слова и художественные образы. \nСловообразование: суффиксы -изм, -изация: популизм, патернализм, цифровизация, \nреструктуризация; оценочные суффиксы: вкусовщина, дармовщина, номенклатурщик; \nсубстантивация: главное, важное, непонятное. \nМорфология: обобщённое число («британский налогоплательщик» — социальная группа); \nмножественное число (свободы, элиты, экономики, риски, бюджеты); лицо и наклонение («я \nсчитаю», «по моему мнению», «обратите внимание», «давайте подумаем»); настоящее время \n(«на следующей неделе открывается книжная ярмарка» — репортажное настоящее). \nЭкспрессивный синтаксис: риторический вопрос; именительный темы («Помидоры — они как \nлюди»); парцелляция («Строим для жизни. Для людей»); обращения, восклицания, инверсия, \nповторы, синтаксический параллелизм. \nСловесная образность: сравнение («Акции переходят из рук в руки, как фишки в казино»); \nметафора и метонимия («Просочились слухи»; «Каменные стены мэрии остались равнодушны»); \nолицетворение («Дом смотрел провалами окон»); фразеология и отсылки («Один в поле не воин»; \n«Быть или не быть детскому клубу?»). \nКореференция — отнесённость разных выражений к одному объекту. Пример: Виктория Боня — \nзнаменитость, телеведущая, модель, блогерша — обозначения одного лица; разные \nобозначения могут описывать разные социальные роли. Перифраза: замена повторяющегося \nобозначения; характеристика объекта; тематические группы: лица, географические объекты, \nреалии политики, науки и техники, бренды. Однозначность обозначений: чередование \n«должность и фамилия — должность — фамилия — личное местоимение» помогает читателю; \nзамена «министр — чиновник — госслужащий» может создать впечатление о разных людях. \nИгра с идиомами в заголовке: антонимия («Сильный слабый пол»); совмещение выражений \n(«Жизнь била ключом. По голове» — «бить ключом» и «бить по голове»); замена компонента \n(«Труба преткновения», «огонь раздора»)."}, {"id": "тема-13", "num": "Тема 13", "title": "Художественный стиль речи", "content": "Источник: лекция 13. \nСфера: художественная литература. Автор создаёт словесный образ и предлагает читателю или \nслушателю пережить изображённое. Эстетическая функция: выбор слов, ритм, композиция и \nинтонация участвуют в создании смысла и воздействуют на чувства и воображение. Один и тот же \nприём может выполнять разные функции в разных произведениях. \nРоды литературы и жанры: \nРод Основной способ изображения Примеры жанров \nЭпос Повествование о событиях и героях Роман, повесть, рассказ, сказка \nЛирика Выражение переживания и внутреннего состояния Элегия, ода, сонет, эпиграмма \nДрама Действие раскрывается в репликах и поступках персонажей Трагедия, комедия, драма, водевиль \nПроза и стих — форма речи. Поэма может сочетать лирическое и эпическое начала. \nОсновные черты: образность — конкретная деталь помогает представить героя, обстановку, \nсобытие; эмоциональность — отбор деталей, лексика и интонация передают отношение к \nизображённому; воздействие на воображение — текст побуждает достраивать образ и \nвоспринимать подтекст; авторская индивидуальность — писатель по-своему сочетает языковые \nсредства и работает с жанровой традицией. Примеры деталей: «С реки тянуло острою сыростью»; \n«С краю карточка была грубо срезана». \nЯзык художественной литературы: литературный язык — нормированная форма национального \nязыка; язык произведения включает средства разных функциональных стилей и регистров, их \nвыбор подчинён художественному замыслу; за пределами нормы — просторечие, диалектизмы и \nнамеренные отступления от нормы могут характеризовать героя или среду. \nВключение других стилей: деловая речь (заявление или документ как часть сюжета; реквизиты и \nформулы воспроизводят жанр, отступления от шаблона передают голос персонажа: «Довожу до \nвашего сведения…»); научная речь в диалоге (термины и профессиональные формулировки \nпоказывают среду, техническое обсуждение раскрывает отношения); газетный текст внутри \nрассказа (заголовок сообщает герою новость; публицистическая интонация воспринимается через \nреакцию персонажа: «Похороны юного Рингана»); разговорная речь персонажей (диалог передаёт \nинтонацию живой речи и отношения; частицы, обращения и разговорные формы: «Мам, а че Гала \nменя чучелом называет!»). \nХудожественный текст и читатель: опыт читателя влияет на то, какие детали он замечает; через \nдетали читатель представляет пейзаж, обстановку и характеры; обычное слово может стать \nзначимым образом благодаря повтору, контрасту или месту в сюжете. \nКонтекст и подтекст: внешний контекст — эпоха создания, культурная среда, обстоятельства \nдействия; внутренний контекст — связь реплики или детали с другими эпизодами и образами; \nподтекст — смысл, который читатель выводит из намёков, повторов, умолчаний и композиции. \nВарианты стихотворной формы: белый стих — стих с регулярным метром без рифмы; верлибр — \nсвободный стих без регулярного метра и обязательной рифмы; стихотворение «в строчку» — \nзапись сплошным текстом; стихотворение в прозе — небольшой лирический текст в прозаической \nформе. Примеры: белый стих — О. Э. Мандельштам; верлибр — А. А. Блок; стихотворение в прозе \n— И. С. Тургенев «Русский язык»; «проза в столбик» — Е. Никитин; отступления от привычной \nзаписи — строчные буквы, пунктуация, звуковая организация (В. Хлебников). \nИсполнение художественного текста: в материале приведены иллюстрации «Пушкин на \nлицейском экзамене» и чтение стихов Татьяной Зоммер."}, {"id": "тема-14", "num": "Тема 14", "title": "Разговорный стиль речи", "content": "Источник: лекция 14. \nГраницы стиля. Разговорный стиль входит в систему функциональных стилей наряду с научным, \nофициально-деловым, публицистическим и художественным. Русская разговорная речь — \nповседневная речь, которая может включать литературные средства, жаргон, сленг, диалектные и \nпросторечные единицы. Понятие разговорной речи шире понятия разговорного стиля. \nСфера и функция. Сфера общения: быт, семья, дружеское общение, неофициальные ситуации на \nработе или в учебной среде. Участники обращаются к конкретному человеку или группе, \nобмениваются сведениями и делятся впечатлениями. Основная функция — непосредственное \nобщение. \nЖанры и степень формальности: \nФорма Более подготовленные или формальные Более непринуждённые \nПисьменная Частное письмо, личный дневник Записка, переписка в мессенджере, чат \nУстная Деловая беседа, разговор с преподавателем или руководителем Бытовой диалог, телефонный разговор, устный рассказ, спор \nСтепень формальности зависит от отношений собеседников и цели общения. \nКорпусы русской устной речи: устный подкорпус НКРЯ, «Один речевой день», «Корпуса звучащей \nречи». Записи сопровождают расшифровками; могут обозначаться паузы, интонация, обрывы слов \nи наложение реплик. Условные знаки различаются от корпуса к корпусу. Пример: «— О / кстати / \nшоколадка. — А / чай? мы ж чай собирались пить». Косая черта обозначает паузу; реплики \nкороткие, тема меняется без предварительного объяснения. \nУстный рассказ и письменное изложение: запись устной речи: «Значит ээ история эта произошла \nна пути-и от института к метро» — пауза хезитации и растяжение гласного; письменное \nизложение: «История эта произошла со мной по пути из института к метро!» — законченное \nпредложение. \nУстная речь и литературный диалог: расшифровка передаёт паузы, повторы и поиски нужного \nслова; автор художественного текста выбирает реплики и ремарки, чтобы передать интонацию и \nхарактер. \nКак мы понимаем беглую речь: «Да я же тебе говорю» в беглом произношении может звучать \nприблизительно как [да я ш те рю]. Слушатель опирается на соседние слова, ситуацию и \nожидаемый смысл; редуцированные формы типичны для быстрого непринуждённого разговора. \nПризнаки разговорной речи: непринуждённость — спонтанность, быстрая смена реплик, \nсвободный выбор средств; ситуативность — часть смысла понятна по обстановке, жесту, \nпредыдущей реплике; экономия — сокращение звучания и пропуск легко восстановимых \nэлементов; экспрессивность — интонация, оценочная лексика, частицы, повторы. \nДиалогичность: собеседники по очереди говорят и реагируют на сказанное; даже бытовой \nмонолог может включать вопросы, реплики согласия и уточнения слушателя. \nСитуативность: «Можно туда-обратно?» у кассы — понятно, что речь о билете; обстановка, жесты, \nмимика и общие знания позволяют опускать часть высказывания. Ситуативный эллипсис — \nпропуск элемента, восстанавливаемого по ситуации. \nЯзыковые особенности по уровням: \nУровень Особенности \nФонетика Редукция, паузы, интонация \nЛексика Конкретные наименования, разговорная и эмоционально окрашенная лексика \nУровень Особенности \nМорфология Частое употребление личных форм глагола и местоимений \nСинтаксис Неполные конструкции, инверсия, устойчивые формулы общения \nФонетика беглой речи: редукция звуков; сокращение слова («сейчас» → «щас», «говорит» → \n«грит»); интонация — темп, паузы, изменения высоты тона; региональные особенности \nпроизношения. \nРаспознавание редуцированных слов: контекст помогает распознать слово. Например, «кажется» \nраспознали в 1,2 % случаев при отдельном предъявлении и в 100 % случаев в контексте. В таблице \nРиехакайнен (2016): наверно(е) — 0 % изолированно и 39,0 % в контексте; какую-то — 0 % и 39,0 \n%; последний — 0 % и 53,7 %; фильмов — 0 % и 70,7 %; открыть — 0 % и 73,2 %; очень — 1,2 % и \n96,3 %; кажется — 1,2 % и 100 %; нравятся — 3,7 % и 70,7 %; а она говорит — 4,9 % и 82,9 %; (в) \nпятницу — 6,1 % и 78,1 %; достаточно — 9,8 % и 74,4 %; просят — 12,1 % и 79,3 %. \nЛексика разговорной речи: общеупотребительная (день, работать, рано, молодой); разговорная \n(картошка, читалка, примоститься); сленговая (чилить, кринж); профессиональный жаргон (в \nречи специалистов «дрова» — драйверы, «баг» — ошибка программы). \nОценочная лексика и новые слова: ласкательная оценка (золотце, салатик); неодобрение и \nирония (крохобор, малевать; благоверный, донжуан могут употребляться иронически); \nокказионализмы — слова, придуманные для конкретной ситуации: увнучить по аналогии с \nусыновить, удочерить. \nРазговорное словообразование: суффиксы оценки (розовенький, мужичище, огроменный); \nразговорные суффиксы (читалка, печаталка, продажник); универбация — одно слово вместо \nсловосочетания (молочная продукция → молочка, зачётная книжка → зачётка); сокращение \nосновы (общежитие → общага, племянник → племяш). \nМорфология живого диалога: личные формы глагола («Дай померю», «можешь обрезать»); \nуказательные слова («На. Вот так вот»); окончания в потоке речи могут звучать слабо, \nграмматическое значение восстанавливается по контексту. \n \nИтоговая карта тем \n1. Тема 1 — язык, культура речи, нормативный аспект, варианты, ортологические словари; \nлекции 1 и 4: функции языка, литературный язык, стили, место русского языка, \nлексикография и словари. \n2. Тема 2 — начальный этап подготовки к выступлению. \n3. Тема 3 — основная часть выступления: композиция, способы изложения, типы речи, \nлогические связи, планы. \n4. Тема 4 — аргументация, тезис, аргументы, вступление и заключение. \n5. Тема 5 — лаконичность, точность, тавтология, плеоназм. \n6. Тема 6 — паронимы и редактирование. \n7. Тема 7 — выразительность: синонимы, антонимы, фразеологизмы, уместность. \n8. Тема 8 — функциональные стили и научный стиль. \n9. Тема 9 — диалогическая риторика: спор, дискуссия, полемика, дебаты. \n10. Тема 10 — согласование определения и определяемого слова; подлежащего и сказуемого. \n11. Тема 11 — оформление цитат, библиографии, перечислений, числительных, сокращений, \nтаблиц и рисунков; в предоставленном фрагменте — план, цель и ГОСТы. \n12. Тема 12 — публицистический стиль. \n13. Тема 13 — художественный стиль. \n14. Тема 14 — разговорный стиль."}], "topicCount": 14}, {"id": "vvpd", "num": "04", "name": "Введение в профдеятельность", "nameUpper": "ВВЕДЕНИЕ В ПРОФДЕЯТЕЛЬНОСТЬ", "subtitle": "Прикладная и компьютерная лингвистика", "description": "Ответы на контрольные вопросы и практические задания по дисциплине ВВПД.", "file": "pdfs/vvpd.pdf", "fileName": "ответы на вопросы ВВПД.pdf", "tag": "Контрольные вопросы", "topics": [{"id": "vvpd-1", "num": "Контрольные вопросы (стр. 14)", "title": "Прикладная лингвистика: основы", "content": "1. Каковы объект и предмет прикладной лингвистики? \nОбъект: язык и речевая деятельность в различных сферах жизни. \nПредмет: способы оптимизации функционирования языка и адаптация лингвистических знаний к \nпрактическим задачам. \n \n2. Назовите первоначальные направления прикладной лингвистики. \nПреподавание языков (иностранных и родного), создание алфавитов для бесписьменных языков, составление \nсловарей, дешифровка древних рукописей. \n \n3. С чем связано бурное развитие прикладной лингвистики? \nС появлением в 50-е гг. компьютерных технологий и разработкой систем автоматической обработки \nинформации (управление, информационный поиск, обработка текста). \n \n4. Какова главная задача прикладной лингвистики? \nОптимизация функций языка - приспособление знаний о языке к условиям конкретной практической задачи и \nвыбор/разработка соответствующих методов. \n \n5. Перечислите и охарактеризуйте основные функции языка. \nКоммуникативная - фатическая (контактоустанавливающая), информационная (передача информации), \nфункция воздействия, социальная. \nЭпистемическая - хранение и передача знаний, отражение национального сознания. \nКогнитивная - познание действительности. \n \n6. Какие сферы научно-практической деятельности связаны с оптимизацией коммуникативной функции \nязыка? \nТеория перевода, машинный перевод, обучение языкам, информационный поиск, создание информационных \nи искусственных языков, кодирование, языковая политика, теория воздействия, политическая лингвистика, \nавтоматическое распознавание и синтез речи. \n \n7. Какие сферы научно-практической деятельности связаны с оптимизацией эпистемической функции \nязыка? \nСоставление словарей, упорядочение терминологии, создание базы речевых произведений, описание \nбесписьменных языков. \n \n8. Какие сферы научно-практической деятельности связаны с оптимизацией когнитивной функции языка? \nИзучение языка математическими методами, контент-анализ массивов текстов, компьютерные методы \nмоделирования речевых явлений, искусственный интеллект, судебное речеведение. \n \n9. Какой метод является основным методом прикладной лингвистики? \nМетод моделирования. \n \n10. Раскройте сущность метода моделирования. \nИспользуется, когда непосредственное изучение объекта затруднено. Исходный пункт -представление о \nвходной и выходной информации. Если модель воспроизводит входную и выходную информацию объекта, \nона функционирует адекватно. Модель - идеализация (огрубление) объекта, но должна предсказывать и \nобъяснять его поведение. \n \n11. Перечислите типы лингвистических моделей. \n• Компонентные (модели структуры: из чего состоит X). \n• Предсказывающие (поведение X в разных обстоятельствах). \n• Имитирующие (внешне вести себя как X). \n• Диахронические (как и почему меняется X со временем)."}, {"id": "vvpd-2", "num": "Практическое задание 14–15", "title": "Глаголы движения", "content": "1. Из тюрьмы (бегал — бежал) опасный преступник. \nОтвет: бежал. \nМотивация: однонаправленное движение в конкретный момент прошлого (он совершал побег в одном \nнаправлении). «Бегал» — повторяющееся или разнонаправленное движение (туда-сюда, занимался бегом). \n \n2. Мы познакомились с ним в поезде, когда я (ехал — ездил) в Могилев. \nОтвет: ехал. \nМотивация: движение в конкретный момент (в поезде) по одному маршруту в одном направлении. «Ездил» — \nпоездка туда-обратно или повторяющаяся. \n \n3. Я купил эти книги, когда мы (шли — ходили) в кино. \nОтвет: шли. \nМотивация: конкретное однонаправленное движение в момент покупки. «Ходили» — если бы речь шла о \nрегулярном посещении кино, но здесь придаточное фиксирует процесс в тот момент. \n \n4. Было очень тихо, только внизу под горой разговаривали женщины. Они (шли — ходили) на речку за водой. \nОтвет: шли (возможен и вариант ходили). \nМотивация: контекст наблюдения в конкретный момент предполагает однонаправленное движение — «шли». \n«Ходили» уместно, если речь о привычном, повторяющемся действии (они обычно ходили). \n \n5. Помните Крым в двадцать седьмом году? Осень. Старый Ливадийский парк. Я (шел — ходил) в Ореанду. \nОтвет: шел. \nМотивация: конкретное движение в одном направлении в тот момент. «Ходил» — если бы подчеркивалось, что \nэто было регулярное или разнонаправленное перемещение. \n \n6. Павлов решил внимательно осмотреть дом, изучить все пути к нему. Он осмотрел второй этаж, третий, \nчетвертый... (идти — ходить) было трудно. \nОтвет: ходить (возможен вариант идти). \nМотивация: осмотр предполагает перемещение в разных направлениях (туда-сюда) — неоднонаправленный \nглагол «ходить». «Идти» возможно, если подчеркивается сам процесс движения. \n \n7. В сумке была найдена карта генерала с обозначением маршрута, по которому Сергей Иванович часто (шел \n— ходил) пешком от штаба до своего дома. \nОтвет: ходил. \nМотивация: наречие «часто» прямо указывает на повторяющееся, регулярное действие — \nнеоднонаправленный глагол. \n \n8. Из дома, занятого врагом, в нашу сторону (летели — летали) зеленые ракеты. \nОтвет: летели. \nМотивация: конкретное однонаправленное движение в момент наблюдения (в сторону). «Летали» — \nповторяющееся или разнонаправленное. \n \n9. Любопытную картину наблюдал я однажды в джунглях Центральной Африки, куда мы (ехали — ездили) для \nохоты на диких слонов. \nОтвет: ехали (или ездили). \nМотивация: если подчеркивается процесс движения в момент наблюдения — «ехали». Если речь о поездке \nтуда и обратно как о состоявшемся факте — «ездили». В контексте «куда мы ехали для охоты» более уместно \nехали (движение по маршруту). \n \n10. Наша машина (ехала — ездила) по лесной дороге. Справа и слева непроходимой стеной стоял густой \nтропический лес. \nОтвет: ехала. \nМотивация: конкретное однонаправленное движение в момент описания. «Ездила» — повторяющееся или \nразнонаправленное. \n \n11. Хорошо (бегать — бежать) по дорожкам нового стадиона. \nОтвет: бегать. \nМотивация: действие как процесс/занятие, повторяющееся или разнонаправленное (по разным дорожкам). \n«Бежать» — однонаправленное движение в конкретный момент. \n \n12. (Лететь — летать) самолетом в такую погоду опасно. \nОтвет: летать. \nМотивация: обобщенное, повторяющееся или habitual действие (полеты вообще). «Лететь» — конкретный рейс \nв конкретный момент. \n \n13. Хотелось (бродить — брести) по аллеям этого старого парка. \nОтвет: бродить. \nМотивация: разнонаправленное, неспешное движение без четкой цели/маршрута. «Брести» — \nоднонаправленное движение с трудом."}, {"id": "vvpd-3", "num": "Практическое задание 2 (стр. 15)", "title": "Правила употребления глаголов движения", "content": "Сформулируйте правила употребления той или иной формы глагола, чтобы объяснить разницу человеку, \nизучающему русский язык (в частности, иностранцу). \n \nПравило для иностранца: \nВ русском языке глаголы движения бывают двух типов: \n1. Однонаправленные (иду, еду, бегу, лечу, несу): обозначают движение в одном конкретном направлении в \nодин момент времени (сейчас, в тот момент). Отвечают на вопрос «куда?». \n Пример: Я еду в Могилев (сейчас, в конкретный момент, в одном направлении). \n2. Неоднонаправленные / многонаправленные (хожу, езжу, бегаю, летаю, ношу): обозначают: \n• повторяющееся действие (часто, всегда, регулярно); \n• движение туда и обратно (в обе стороны); \n• разнонаправленное движение (в разные стороны, без четкой конечной цели); \n• способность/умение/общее занятие (умею плавать, люблю бегать). \nПример: Я езжу в Могилев (регулярно/туда-обратно). Хорошо бегать (занятие, процесс). \n \nКраткая шпаргалка: \n• Конкретный момент + одно направление → **однонаправленный** (иду/ехал/бежал). \n• Часто/регулярно + туда-обратно + умение/процесс → **неоднонаправленный** (хожу/ездил/бегал)."}, {"id": "vvpd-4", "num": "Контрольные вопросы (стр. 24–25)", "title": "Математическая лингвистика", "content": "1. Входит ли математическая лингвистика в предметную область прикладной лингвистики? \nДа, входит. Математическая лингвистика является одним из разделов (направлений) прикладной лингвистики, \nкоторый использует математические методы и модели для описания языка и решения прикладных задач \n(квантитативная лингвистика, стилеметрия, дешифровка и др.). \n \n2. Какой из известных ученых внес значительный вклад в становление и развитие математической \nлингвистики? \nВ тексте учебника (стр. 24) указан Н. А. Морозов (1854–1946), который в 1915 г. опубликовал работу \n«Лингвистические спектры: Средство для отличия плагиатов от истинных произведений того или другого \nизвестного автора. Стилеметрический этюд». Он первым в России поставил задачу решения спора об \nавторстве на основе статистического метода. Также в математической лингвистике известны работы А. А. \nМаркова (теория вероятностей в лингвистике), Р. Г. Пиотровского и др., но в данном тексте акцент сделан на Н. \nА. Морозове. \n \n3. Назовите разделы математической лингвистики. \nТрадиционно выделяют: \n• Квантитативная (количественная) лингвистика (частотные словари, статистические закономерности). \n• Стилеметрия (установление авторства, анализ стиля). \n• Лингвистическое моделирование (структурно-вероятностные модели). \n• Дешифровка текстов (криптоанализ, распознавание знаков). \n• Машинный перевод и автоматическая обработка текста (как смежные области). \n \n4. Что такое квантитативная лингвистика? \nЭто раздел математической лингвистики, изучающий количественные (частотные, вероятностные) \nзакономерности языка и речи с помощью статистических методов. Она опирается на частотные словари и \nструктурно-вероятностные модели. \n \n5. Каковы сферы применения квантитативной лингвистики? \n• Создание частотных словарей и словарей сочетаемости. \n• Автороведческая экспертиза и стилеметрия (установление авторства). \n• Автоматическая обработка текста, поисковые системы, машинный перевод. \n• Дешифровка древних и неизвестных текстов. \n• Анализ структуры языка и вероятностное прогнозирование. \n \n6. Назовите первый частотный словарь русского языка. \nПервым частотным словарем русского языка обычно считают «Частотный словарь русского языка» под \nредакцией Л. Н. Засориной (1977) или более ранний «Частотный словарь современного русского \nлитературного языка» Э. А. Штейнфельдт (1963). В учебных материалах по математической лингвистике часто \nупоминается словарь Г. Я. Мартыненко или Л. Н. Засориной. \n \n \n7. Какой из частотных словарей русского языка является самым большим по объему? \nСамый большой по объему - «Частотный словарь русского языка» под редакцией Л. Н. Засориной (около 1 \nмлн. словоупотреблений, 40 000 слов), либо современный «Новый частотный словарь русской лексики» \n(Шаров, Ляшевская, 2009). В классических пособиях чаще всего указывается словарь Засориной как наиболее \nобъемный для своего времени. \n \n8. Где применяются частотные словари? \n• В обучении языку (отбор лексического минимума). \n• В лексикографии и корпусной лингвистике. \n• В автороведческой экспертизе (анализ частот служебных слов и т.д.). \n• В информационном поиске и обработке текстов. \n• В психолингвистике и социолингвистике. \n \n9. В каких областях научно-практической деятельности используются структурно-вероятностные \nмодели языка? \n• Автоматическое распознавание речи и машинный перевод. \n• Лингвистическая экспертиза и стилеметрия. \n• Дешифровка текстов. \n• Информационный поиск и классификация текстов. \n• Криптография и защита информации. \n \n10. В чем состоит суть дешифровки текста? \nДешифровка текста - это восстановление содержания зашифрованного или неизвестного текста \n(письменности) путем установления соответствия между знаками (цифрами, буквами, символами) и \nязыковыми единицами (буквами, словами) с опорой на частотные и структурные закономерности языка. \n \n \n11. Что такое атрибуция текста? \nАтрибуция текста - это установление автора (авторства) анонимного или спорного текста на основе анализа его \nлингвистических, стилистических и статистических признаков (частоты служебных слов, длины предложений, \nупотребления лексики и т.д.). \n \n12. Какой из русских ученых внес значительный вклад в развитие стилеметрии? \nСогласно тексту (стр. 24), это Н. А. Морозов, который в 1915 г. предложил использовать статистический метод \n(«лингвистические спектры») для отличия плагиатов и установления авторства. Также в стилеметрии известен \nА. А. Марков (статистический анализ текста)."}, {"id": "vvpd-5", "num": "Контрольные вопросы (стр. 43)", "title": "Контент-анализ", "content": "1. Что такое контент-анализ? \nКонтент-анализ — это формализованный метод количественного анализа текстов и текстовых массивов с \nцелью последующей содержательной интерпретации выявленных числовых закономерностей. Он позволяет \nпереводить качественную информацию (тексты) в количественные показатели. \n \n2. Когда впервые был применен метод контент-анализа? \nВпервые основные принципы контент-анализа были применены в конце XIX — начале XX века (например, в \n1890-х годах при анализе проповедей, а также в 1920-х годах в исследованиях СМИ). В тексте учебника \nупоминается, что еще в 20-е годы прошлого века русский исследователь Н. А. Рыбников применял этот метод \nпри анализе сочинений школьников. \n \n3. С какой целью первоначально использовался метод контент-анализа? \nПервоначально метод использовался для анализа материалов средств массовой информации (газет, журналов), \nа также для изучения продуктов человеческой деятельности (писем, дневников, сочинений) в целях выявления \nопределенных тенденций, тем и эмоциональных оценок. В психологии он применялся для изучения \nличностных особенностей и скрытых тенденций в ответах испытуемых. \n \n4. Назовите наиболее распространенные сферы применения контент-анализа. \nСогласно тексту: \n• Анализ СМИ (мониторинг соцмедиа, оценка тональности публикаций). \n• Психологическая диагностика (анализ речевых сообщений, проективных методик, интервью). \n• Социологические и политологические исследования (анализ больших массивов текстов). \n• Культурология, литературоведение, журналистика, маркетинг, PR. \n \n5. Назовите основные этапы контент-анализа. \nТрадиционно выделяют следующие этапы: \n1. Подготовительный: определение целей, задач, объекта и предмета исследования. \n2. Построение категориальной схемы (выбор концептуальных переменных, категорий и единиц анализа). \n3. Сбор эмпирического материала (формирование выборки текстов). \n4. Кодирование (регистрация единиц анализа в соответствии с категориями). \n5. Количественная обработка данных (подсчет частот, статистический анализ). \n6. Интерпретация результатов (содержательное объяснение полученных закономерностей). \n \n6. Что такое концептуальная переменная? \nЭто ключевое понятие (категория), отражающее определенный аспект изучаемого объекта, которое \nиспользуется для классификации и группировки единиц анализа. Концептуальные переменные задают систему \nкоординат исследования. \n \n \n7. В чем состоит разница между жестким и мягким вариантами контент-анализа? \nЖесткий (количественный): строго формализован, ориентирован на точный подсчет частоты встречаемости \nединиц (слов, тем, символов), требует строгих процедур кодирования и статистической обработки. \nМягкий (качественный): более ориентирован на содержательный, интерпретационный анализ, допускает \nгибкость при выделении категорий, может не опираться на строгие количественные показатели (например, \nанализ отдельных кейсов, нарративов). \n \n8. Какие методы применяются при оценке результатов контент-анализа? \nПрименяются методы математической статистики: расчет частот, перекрестных таблиц (корреляционный \nанализ), кластеризация, многомерное шкалирование, статистические пакеты (SPSS, STATISTICA), а также \nспециализированные программы (WordStat, Qualrus, АнноТар, Лекта). \n \n9. Что такое мониторинг? \nМониторинг — это систематическое отслеживание и сбор информации о процессах или объектах в реальном \nвремени (например, мониторинг соцмедиа компаниями «Медиалогия», «Интегрум» и др.) для оценки \nпараметров объекта в соответствии с заданными критериями. \n \n10. Охарактеризуйте основные компьютерные программы контент-анализа. \nWordStat: модуль анализа текста для журнальных статей, книг; создание категориального аппарата, расчет \nперекрестных таблиц, KWS-метод. \nQualrus: инструмент качественного анализа данных, кодирование элементов массива. \nAnnoTape: запись и анализ аудио-, видео-, графических и текстовых данных, аннотирование и индексирование \nфайлов. \nЛекта: российская программа для анализа больших объемов текста (газетных статей), выявление тем и частоты \nвстречаемости, статистический анализ. \nСпециализированные системы тональности: SentiStrength, LIWC, Stanford Sentiment Treebank, Крибрум (для \nмониторинга соцсетей). \n11. С какой целью контент-анализ используется в психодиагностике? \nВ психодиагностике контент-анализ используется как вспомогательный метод обработки речевых сообщений \n(интервью, проективные методики, открытые вопросы анкет). Его цель — преодолеть субъективизм \nисследователя, объективировать и выявить скрытые тенденции в ответах испытуемого (например, уровень \nтревожности, невротизма через анализ частоты «тематических» существительных: болезнь, страх, \nнеуверенность и т.д.)."}, {"id": "vvpd-6", "num": "Контрольные вопросы (с. 57–58)", "title": "Компьютерная лингвистика и гипертекст", "content": "1. Что такое компьютерная лингвистика? \nЭто область прикладной лингвистики, которая занимается использованием компьютерных технологий и \nпрограмм для моделирования функционирования языка в тех или иных условиях, ситуациях, проблемных \nобластях, а также для решения разнообразных научных и практических задач, связанных с языком. \n \n2. Охарактеризуйте соотношение между прикладной и компьютерной лингвистикой. \nПрикладная лингвистика — более широкое понятие, охватывающее решение любых практических задач, \nсвязанных с языком (включая обучение, лексикографию и т.д.). Компьютерная лингвистика является частью \nприкладной, но выделяется прежде всего по инструменту — она решает языковые задачи с помощью \nкомпьютерных средств обработки данных. При этом компьютерная лингвистика тесно связана с \nискусственным интеллектом. \n \n3. Какова область приложения компьютерной лингвистики? \nСфера применения охватывает практически все виды деятельности, связанные с обработкой естественного \nязыка: машинный перевод, информационный поиск, реферирование и аннотирование, классификацию текстов, \nавтоматизацию редактирования, обучение языку, распознавание и синтез речи. \n \n4. Что такое автоматическая обработка текста? \nЭто применение компьютерных программ для обработки текстов на естественном языке. В широком смысле \nвключает не только анализ, но и порождение текста, а также все процессы, связанные с его преобразованием, \nхранением и поиском. \n \n5. Назовите этапы автоматической обработки текста. \nВ основе лежит модель лингвистического процессора, включающего следующие уровни (модули): \n-Графический (перевод графических символов в слова); \n-Морфологический (переход от словоформ к леммам); \n-Синтаксический (выявление грамматической структуры); \n-Семантический и прагматический (определение смысла и речевой реакции). \n \n6. Что такое лингвистический процессор? \nЭто компьютерная система (или программа), обеспечивающая автоматический анализ текста на естественном \nязыке. Он работает как многоэтапный преобразователь, переводящий входной текст через ряд уровней анализа \nв его внутреннее смысловое представление. \n \n7. В каких формах осуществляется представление лингвистической информации в системах \nавтоматической обработки текста? \nВ зависимости от этапа используются различные модели: графовые и сетевые модели (пропозиционные сети, \nконцептуальные графы), фреймы, сценарии, логические и продукционные модели, а также формальные \nонтологии и компьютерные тезаурусы. \n \n8. Какие виды знаний различаются в когнитивной науке? \nРазличают два основных вида знаний: \n-Декларативные («знание что») — представление в виде совокупности утверждений, фактов, пропозиций \n(например, толкования в словарях). \n-Процедурные («знание как») — представление в виде последовательности операций, инструкций или \nдействий, которые нужно выполнить. \n \n9. В чем разница между декларативными и процедурными знаниями? \nДекларативные знания описывают что представляет собой объект или ситуация (это статические факты). \nПроцедурные знания описывают как выполнить действие (это динамические инструкции или алгоритмы). \nСчитается, что декларативные знания легче вербализовать, чем процедурные (которые часто \nавтоматизированы). \n \n \n \n \n \n \n10. Перечислите элементы структуры знаний. \nВ рамках моделей представления знаний (например, фреймов) элементами структуры являются: имя \n(название) фрейма, слоты (параметры ситуации) и их значения (конкретные данные), а также, при \nнеобходимости, процедуры или указатели на другие фреймы. \n \n11. Что такое фрейм? \nЭто структура данных (или концептуальная структура), предназначенная для декларативного представления \nстереотипной ситуации, абстрактного образца, шаблона класса объектов. Теория фреймов была разработана \nМарвином Минским для описания восприятия человеком окружающего мира. \n \n12. Как трактуется термин «сценарий» в когнитивной науке? \nСценарий (script) — это разновидность фреймовой модели, предназначенная для описания сложного события \nили динамически развивающейся ситуации. Он представляет собой систему связанных между собой фреймов, \nупорядоченных во времени (например, сценарий «Гостиница»). \n \n13. Чем план отличается от сценария? \nСценарий описывает стереотипную последовательность событий, которая происходит в стандартных условиях \n(как «обычно бывает»). План же представляет собой целенаправленную программу действий, которую субъект \nвыстраивает для достижения конкретной цели, и он может варьироваться в зависимости от обстоятельств. \n \n14. Дайте определение гипертекста. Кто первым ввел этот термин? \nГипертекст — это способ представления текстовой информации, при котором отдельные фрагменты (узлы) \nсвязаны между собой с помощью системы ссылок (гиперссылок), позволяющих читателю переходить от \nодного фрагмента к другому нелинейно. Термин ввел Тед Нельсон в 1965 году (по другим данным, концепцию \nв 1945 году предложил Ванневар Буш в статье «Как мы можем мыслить», а термин закрепил Нельсон). \n \n15. Перечислите основные свойства гипертекста. \nПо сравнению с обычным текстом гипертекст обладает следующими свойствами: \n-Нелинейность (многосвязность) — отсутствие строгой линейной последовательности; \n-Отсутствие четкого авторства (в традиционном смысле) или множественность авторов; \n-Бесконечность (отсутствие четких границ); \n-Возможность быстрой навигации (нелинейный поиск); \n-Возможность содержать разнородную информацию (текст, графика, аудио). \n \n16. Какую структуру имеет гипертекст? \nСтруктурно гипертекст представляет собой сеть (или граф). Узлами этой сети являются фрагменты \nинформации (тексты, изображения и т.д.), а связями (ребрами) выступают гиперссылки. Также структура \nможет быть иерархической (древовидной), но чаще всего она сетевая. \n \n17. Назовите виды гипертекстов. \nПо способу представления гипертексты делятся на: \n-Статические — структура ссылок фиксирована и не меняется; \n-Динамические — структура связей формируется в процессе работы (например, по запросу пользователя). \n-Также по возможностям программного обеспечения различают простые (только переходы по ссылкам) и \nсложные (с возможностью редактирования, создания заметок, поиска) гипертексты. \n \n18. Какова роль лингвистических знаний в гипертекстовых технологиях? \nЛингвистические знания играют ключевую роль при создании гипертекстов, так как они лежат в основе: \n-Автоматического связывания узлов (семантический анализ для расстановки корректных ссылок); \n-Создания систем поиска и навигации (индексация, составление тезаурусов); \n-Аннотирования и реферирования (выделение ключевых слов и сущностей); \n-Обеспечения связности и логической структуры информационного массива."}, {"id": "vvpd-7", "num": "Задание 2", "title": "Направления исследований", "content": "Задание 2 \nНаправления: \n-Обработка естественного языка и приложения \n-Теории, технологии и инструменты анализа языка \n-Обнаружение галлюцинаций и обеспечение безопасности LLM \n-Обработка малоресурсных языков и диалектов \n-Автоматическая коррекция грамматических ошибок \n-Обнаружение логических ошибок и анализ аргументаци"}, {"id": "vvpd-8", "num": "Контрольные вопросы (стр. 81–82)", "title": "Лексикография", "content": "1. Что такое лексикография? \nЛексикография — это раздел языкознания, занимающийся теорией и практикой составления словарей. \n \n2. Что является объектом лексикографии? \nОбъектом лексикографии является слово (лексика языка) и его описание в словаре. \n \n3. Дайте определение понятия «словарь». \nСловарь — это собрание слов (или морфем, словосочетаний, идиом), расположенных в определенном \nпорядке (обычно алфавитном), с описанием их значений, употребления и других характеристик. \n \n4. Что является объектом словарного комментария? \nОбъектом словарного комментария является слово (лексическая единица) — его значение, грамматические \nсвойства, стилистическая окраска, сочетаемость, происхождение и т.д. \n \n5. Назовите два основных класса словарей. \nЛингвистические (филологические) и энциклопедические словари. \n \n6. Какие словари сочетают в себе черты лингвистических и энциклопедических? \nТолковые словари с элементами энциклопедического описания (например, лингвострановедческие словари, \nсловари терминов с дефинициями, некоторые толковые словари национальных реалий). \n \n \n7. Какова цель толковых словарей? \nЦель толковых словарей — объяснить значение слов, дать их толкование, показать грамматические и \nстилистические особенности, привести примеры употребления. \n \n8. Какие виды толковых словарей выделяются в зависимости от функции и цели создания? \n• Нормативные (ориентированные на литературную норму); \n• дескриптивные (описывающие реальное употребление); \n• учебные (для обучения языку); \n• словари языка писателей; \n• исторические и др. \n \n9. Какие виды словарей выделяются в зависимости от характера словника? \n• Общие (общеупотребительная лексика); \n• специальные (терминологические, диалектные, жаргонные, фразеологические и т.д.); \n• словари отдельных групп слов (синонимов, антонимов, омонимов, паронимов). \n \n10. К каким типам словарей относятся фразеологические словари, словари жаргонов, иностранных слов, \nдиалектные словари? \nЭто специальные (аспектные) лингвистические словари, различающиеся по характеру словника \n(фразеологические, жаргонные, иноязычные, диалектные). \n \n11. К какому виду словарей относятся словари синонимов, антонимов, омонимов и паронимов? \nК аспектным (специальным) лингвистическим словарям, отражающим системные отношения в лексике \n(синонимические, антонимические, омонимические, паронимические ряды). \n \n12. Назовите виды лингвистических словарей, которые не относятся к толковым. \nПереводные, орфографические, орфоэпические, грамматические, словообразовательные, частотные, \nобратные, этимологические, терминологические, словари сочетаемости и др. \n \n13. В чем состоит специфика словарей-тезаурусов? \nТезаурус — это словарь, в котором слова расположены не по алфавиту, а по тематическому \n(идеографическому) принципу, с установлением связей между понятиями и значениями (иерархические, \nсинонимические и др. отношения). Это словарь-сокровищница, охватывающий максимально полно лексику \nязыка или предметной области. \n \n \n \n14. Назовите виды словарей языковых норм. \nОрфографические, орфоэпические, грамматические (правильности речи), словари трудностей, словари \nударений, стилистические словари. \n \n15. Какая информация содержится в грамматическом словаре А. А. Зализняка? \nВ грамматическом словаре А. А. Зализняка содержится информация о морфологических свойствах слов: \nсклонение, спряжение, род, число, падеж, словоизменение, индексы парадигм и др. \n \n16. С какой целью создаются обратные словари? \nОбратные словари (слова, расположенные по алфавиту с конца слова) создаются для изучения морфемного \nстроя, словообразования, окончаний, рифм, а также для лингвистических и статистических исследований. \n \n17. Назовите виды словарей речевого употребления. \nСловари сочетаемости, частотные словари, словари трудностей употребления, словари речевых \nнеправильностей, словари языка писателей, конкордансы. \n \n18. Что такое ономастиконы? \nОномастиконы — это словари имен собственных (антропонимы, топонимы, этнонимы и др.). \n \n19. Какие словари относятся к нетрадиционным типам лингвистических словарей? В чем их особенности? \nК нетрадиционным относятся словари: сочетаемости, ассоциативные, обратные, частотные, словари языка \nписателей, конкордансы, тезаурусы, идеографические, словари новых слов, компьютерные (машинные) \nсловари. Их особенность — нестандартный принцип организации материала (не алфавитный, а тематический, \nчастотный, по ассоциациям и т.п.) и ориентация на особые исследовательские или прикладные задачи. \n \n20. Что такое конкорданс? \nКонкорданс — это словарь, содержащий все слова (или словоформы) произведения/корпуса с указанием всех \nконтекстов их употребления (чаще всего с указанием страницы/строки). \n \n21. Каковы основные структурные компоненты словаря? \n• Вводная статья (предисловие); \n• инструкция по использованию; \n• словник (корпус словаря); \n• словарная статья; \n• приложения (грамматические таблицы, списки условных сокращений и т.д.). \n \n22. Какая информация включается в зону значения словарной статьи? \nЗаголовочное слово, грамматические пометы, стилистические пометы, толкование значения, примеры \nупотребления, фразеологизмы, синонимы/антонимы (иногда), этимологическая справка (в специальных \nсловарях). \n \n23. Назовите типичные способы топографематического выделения словарных зон. \nШрифтовое выделение (жирный, курсив), абзацное членение, использование специальных знаков (ромбы, \nтире, скобки), цветовое выделение, отступы, разделительные линии. \n \n24. Что является предметом компьютерной лексикографии? \nПредмет компьютерной лексикографии — создание и использование машинных (электронных) словарей, \nавтоматизация лексикографических процессов, интеграция словарей в системы обработки текста и \nинформационного поиска. \n \n25. Назовите основные виды автоматических словарей. \nМашинные словари: морфологические, синтаксические, словари основ, частотные, информационно-\nпоисковые тезаурусы, рубрикаторы, классификаторы, переводные автоматические словари. \n \n26. Что такое термины и в чем их специфика? \nТермины — это слова или словосочетания, обозначающие специальные понятия в определенной области \nнауки или практики. Их специфика: однозначность (в пределах терминосистемы), точность, отсутствие \nэкспрессии, системность, наличие дефиниции. \n \n27. Дайте определение терминоведения и терминографии. \nТерминоведение — наука о терминах, изучающая их природу, структуру, функционирование и развитие \nтерминосистем. \nТерминография — раздел лексикографии, занимающийся теорией и практикой создания словарей \nспециальных терминов (терминологических словарей). \n \n28. Каковы важнейшие направления терминографии? \n• Создание толковых терминологических словарей; \n• переводные терминологические словари; \n• упорядочение и стандартизация терминологии; \n• создание информационно-поисковых тезаурусов и классификаторов; \n• машинные (автоматические) терминологические словари для систем обработки информации."}, {"id": "vvpd-9", "num": "Глава 8. Контрольные вопросы", "title": "Информационный поиск", "content": "1. Что понимается под информационным поиском? \nДействия, методы и процедуры, позволяющие осуществлять отбор определенной информации из \nмассива данных, т. е. поиск документов, удовлетворяющих запросу, в некоторой коллекции документов. \nС технической точки зрения — совокупность логических и технических операций, имеющих конечной \nцелью нахождение релевантных запросу документов, сведений о них, фактов, данных, а также \nнавигация и фильтрация. \n2. Дайте определение термина «документ». \nЛюбой информационный объект, зафиксированный (обычно посредством некоторой знаковой системы) \nна каком-то материальном носителе (бумага, фото- и кинопленка, магнитная память и т. п.) и \nпредназначенный для передачи в пространстве и времени в системе социальных коммуникаций. \n3. Когда и кем был введен в обиход термин «информационный поиск»? \nВпервые появился в диссертации американского математика К. Муэрса в 1948 г. \n4. Где закреплены основные понятия информационного поиска? \nВ международном стандарте ГОСТ 7.73-96 СИБИД «Поиск и распространение информации. Термины и \nопределения», введенном в действие в качестве государственного стандарта РФ с 1 января 1998 г. \n5. Раскройте понятия «поисковый образ документа» и «поисковое предписание». \nПоисковый образ документа (ПОД) — информационный код, который получает каждый документ в \nИПС; некоторое символьное выражение на информационно-поисковом языке. Поисковое предписание \n(ПП) — результат кодирования информационного запроса аналогичным образом. \n6. По каким показателям оценивается эффективность поиска? \nРелевантность (формальная и смысловая), пертинентность, коэффициент полноты, коэффициент \nточности, поисковый шум, коэффициент потерь выдачи, коэффициент шума, коэффициент молчания. \n7. Как определяется релевантность поиска? \nСоответствие полученной информации информационному запросу. Формальная релевантность — \nсоответствие кодов ПП и ПОД. Смысловая релевантность — действительное соответствие содержания \nвыданного документа содержанию запроса. \n8. Как определяется пертинентность поиска? \nСоответствие полученной информации информационной потребности. \n9. Что такое коэффициент полноты? \nОтношение числа найденных релевантных документов к общему числу релевантных документов, \nимеющихся в информационном массиве. \n10. Как определяется коэффициент точности? \nОтношение числа найденных релевантных документов к общему числу документов в выдаче. \n11. Что такое поисковый шум? \nСовокупность выданных при информационном поиске нерелевантных документов. \n12. Дайте определение термина «информационно-поисковая система». \nСовокупность справочно-информационного фонда и технических средств информационного поиска в \nнем. \n13. Назовите подсистемы структуры ИПС. \nЛингвистическое обеспечение, информационное обеспечение, техническое обеспечение, программное \nобеспечение, технологическое обеспечение, кадровое обеспечение и др. \n14. Что такое информационно-поисковый язык? \nЯзык, на котором сформулированы запросы к поисковым машинам (язык поисковых запросов); \nформализованный искусственный язык, обычно состоящий из словаря (тезауруса) и грамматики \nразличной сложности, а также логических операторов, регистра слов, возможности учета расстояния \nмежду словами и расширенного поиска. \n15. 15.Назовите этапы информационного поиска. \n1) уточнение информационной потребности и формулировка запроса; 2) выбор источников информации, \nсоответствующих запросу пользователя; 3) извлечение информации из информационных массивов; 4) \nоценка результатов поиска. \n16. Что такое информационная потребность? \nЭто тема, о которой пользователь хочет знать больше. Ее следует отличать от запроса, который вводится \nв строку поиска. \n17. В чем суть булевой модели информационного поиска? \nЗапросы пользователей представляют собой логические выражения, в которых слова связаны \nоператорами AND (и), OR (или), NOT (нет) и сгруппированы скобками; в современных моделях есть \nтакже операторы близости и структурные единицы. Булева логика определяет связь «термин — \nдокумент» и позволяет лишь определить наличие или отсутствие термина в документе. \n18. В чем состоят преимущества векторной модели информационного поиска? \nОна сразу создавалась для ранжированного поиска в условиях свободно сформулированных запросов. \nПользователи применяют свободные текстовые запросы (набирают одно или несколько слов без строгих \nконструкций с операторами), а система сама решает, какие документы лучше других удовлетворяют \nзапросам. \n19. Какова связь между показателями полноты и точности поиска? \nОни зависят друг от друга: при увеличении полноты, как правило, снижается точность, и наоборот. \n20. Перечислите основные типы ИПС. \nДокументальные, фактографические, а также смешанные (включающие как документы, так и \nфактографическую информацию). \n21. Назовите основные виды баз данных по структуре. \nИерархические, сетевые и реляционные."}], "topicCount": 9}], "totalTopics": 46};
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function inlineFormat(s) {
+  // escape first
+  let out = esc(s);
+  // bold **text**
+  out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  // inline code `...`
+  out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+  return out;
+}
+
+function formatContent(raw) {
+  if (!raw) return '<p class="muted">Нет содержимого.</p>';
+  // Normalize
+  let text = raw.replace(/\r/g, '').trim();
+  // Remove stray leading --- lines
+  text = text.replace(/^---\s*\n?/gm, '');
+  const lines = text.split('\n');
+  let html = '';
+  let i = 0;
+  let paraBuf = [];
+
+  function flushPara() {
+    if (paraBuf.length) {
+      const joined = paraBuf.join(' ').trim();
+      if (joined) {
+        html += '<p>' + inlineFormat(joined) + '</p>\n';
+      }
+      paraBuf = [];
+    }
+  }
+
+  function isHeading(line) {
+    return /^#{1,4}\s+/.test(line);
+  }
+  function isListItem(line) {
+    return /^[-•]\s+/.test(line) || /^\d+[\.\)]\s+/.test(line);
+  }
+  function isBlockquote(line) {
+    return /^>\s?/.test(line);
+  }
+  function isHr(line) {
+    return /^---+$/.test(line.trim());
+  }
+  function isSpecialLabel(line) {
+    return /^(План:|Цель:|Источник:|Практика:|Сфера:|Границы стиля\.|Примеры:|Конспект|Примечание:)/.test(line.trim());
+  }
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    // empty line
+    if (!trimmed) {
+      flushPara();
+      i++;
+      continue;
+    }
+
+    // HR
+    if (isHr(trimmed)) {
+      flushPara();
+      html += '<hr>\n';
+      i++;
+      continue;
+    }
+
+    // Heading
+    const hm = trimmed.match(/^(#{1,4})\s+(.*)$/);
+    if (hm) {
+      flushPara();
+      const level = hm[1].length;
+      const content = hm[2].trim();
+      if (level === 1) {
+        html += '<h2>' + inlineFormat(content) + '</h2>\n';
+      } else if (level === 2) {
+        html += '<h2>' + inlineFormat(content) + '</h2>\n';
+      } else if (level === 3) {
+        html += '<h3>' + inlineFormat(content) + '</h3>\n';
+      } else {
+        html += '<h4>' + inlineFormat(content) + '</h4>\n';
+      }
+      i++;
+      continue;
+    }
+
+    // Blockquote
+    if (isBlockquote(trimmed)) {
+      flushPara();
+      let bq = [];
+      while (i < lines.length && isBlockquote(lines[i].trim())) {
+        bq.push(lines[i].trim().replace(/^>\s?/, ''));
+        i++;
+      }
+      html += '<blockquote><p>' + inlineFormat(bq.join(' ')) + '</p></blockquote>\n';
+      continue;
+    }
+
+    // Unordered list
+    if (/^[-•]\s+/.test(trimmed)) {
+      flushPara();
+      html += '<ul>\n';
+      while (i < lines.length && /^[-•]\s+/.test(lines[i].trim())) {
+        let item = lines[i].trim().replace(/^[-•]\s+/, '');
+        // consume continuation lines that are not new list items / headings / empty
+        i++;
+        while (i < lines.length && lines[i].trim() && !isListItem(lines[i].trim()) && !isHeading(lines[i].trim()) && !isBlockquote(lines[i].trim()) && !isHr(lines[i].trim()) && !isSpecialLabel(lines[i].trim()) && !/^(#{1,4})\s+/.test(lines[i].trim())) {
+          const cont = lines[i].trim();
+          const unclosedBold = (item.match(/\*\*/g) || []).length % 2 === 1;
+          // continuation: if it starts with lowercase, short fragment, or unclosed bold
+          if (unclosedBold || /^[a-zа-яё]/.test(cont) || /^[,\(]/.test(cont) || cont.length < 60) {
+            item += ' ' + cont;
+            i++;
+          } else {
+            break;
+          }
+        }
+        html += '<li>' + inlineFormat(item) + '</li>\n';
+      }
+      html += '</ul>\n';
+      continue;
+    }
+
+    // Ordered list
+    if (/^\d+[\.\)]\s+/.test(trimmed)) {
+      flushPara();
+      const mnum = trimmed.match(/^(\d+)[\.\)]\s+/);
+      const startNum = mnum ? parseInt(mnum[1], 10) : 1;
+      html += '<ol start="' + startNum + '">\n';
+      while (i < lines.length && /^\d+[\.\)]\s+/.test(lines[i].trim())) {
+        let item = lines[i].trim().replace(/^\d+[\.\)]\s+/, '');
+        // fix duplicate number artifact like "15.Назовите..." -> "Назовите..."
+        item = item.replace(/^\d+[\.\)]\s+/, '');
+        i++;
+        while (i < lines.length && lines[i].trim() && !/^\d+[\.\)]\s+/.test(lines[i].trim()) && !/^[-•]\s+/.test(lines[i].trim()) && !isHeading(lines[i].trim()) && !isBlockquote(lines[i].trim()) && !isHr(lines[i].trim())) {
+          const cont = lines[i].trim();
+          const unclosedBold = (item.match(/\*\*/g) || []).length % 2 === 1;
+          if (unclosedBold || /^[a-zа-яё]/.test(cont) || /^[,\(]/.test(cont) || cont.length < 60) {
+            item += ' ' + cont;
+            i++;
+          } else {
+            break;
+          }
+        }
+        html += '<li>' + inlineFormat(item) + '</li>\n';
+      }
+      html += '</ol>\n';
+      continue;
+    }
+
+    // Special label lines (План:, Цель:, Источник: etc.) - render as a paragraph but bold the label
+    const lm = trimmed.match(/^(План:|Цель:|Источник:|Практика:|Сфера:|Примечание:)\s*(.*)$/);
+    if (lm) {
+      flushPara();
+      const label = lm[1];
+      const rest = lm[2];
+      html += '<p><strong>' + esc(label) + '</strong> ' + inlineFormat(rest) + '</p>\n';
+      i++;
+      continue;
+    }
+
+    // Standalone subheading-like line: "Границы стиля. ..." or short line ending with ':' that isn't a label
+    // Also lines like "I. Определение + существительное с приложением:"
+    if (/^[IVXLC]+\.\s+/.test(trimmed) && trimmed.length < 140) {
+      flushPara();
+      html += '<h3>' + inlineFormat(trimmed) + '</h3>\n';
+      i++;
+      continue;
+    }
+
+    // A short line that ends with ':' and looks like a subheading (not a question)
+    if (trimmed.length < 120 && /:$/.test(trimmed) && !/^\d+[\.\)]/.test(trimmed) && !/\?$/.test(trimmed) && !isSpecialLabel(trimmed)) {
+      // Check if it's likely a heading (short, no sentence structure inside except the end)
+      const words = trimmed.split(/\s+/).length;
+      if (words <= 14) {
+        flushPara();
+        html += '<h4>' + inlineFormat(trimmed.replace(/:$/, '')) + '</h4>\n';
+        i++;
+        continue;
+      }
+    }
+
+    // Regular paragraph line: accumulate
+    paraBuf.push(trimmed);
+    i++;
+  }
+  flushPara();
+  return html;
+}
+
+function getSubject(id) {
+  return DATA.subjects.find(s => s.id === id);
+}
+
+function getUserTopics(subjectId) {
+  try {
+    const raw = localStorage.getItem('user_topics_' + subjectId);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveUserTopics(subjectId, topics) {
+  localStorage.setItem('user_topics_' + subjectId, JSON.stringify(topics));
+}
+
+function getAllTopics(subjectId) {
+  const s = getSubject(subjectId);
+  if (!s) return [];
+  const user = getUserTopics(subjectId).map((t, i) => ({
+    id: t.id || ('user-' + i),
+    num: t.num || 'Моя тема',
+    title: t.title || 'Без названия',
+    content: t.content || '',
+    _user: true,
+    _userIndex: i
+  }));
+  return s.topics.concat(user);
+}
+
+function getTotalTopicCount() {
+  return DATA.subjects.reduce((sum, s) => sum + getAllTopics(s.id).length, 0);
+}
+
+function topicCountLabel(n) {
+  const abs = Math.abs(n) % 100;
+  const last = abs % 10;
+  if (abs > 10 && abs < 20) return n + ' тем';
+  if (last === 1) return n + ' тема';
+  if (last >= 2 && last <= 4) return n + ' темы';
+  return n + ' тем';
+}
+
+function topicIndexLabel(n) {
+  const abs = Math.abs(n) % 100;
+  const last = abs % 10;
+  if (abs > 10 && abs < 20) return n + ' тем';
+  if (last === 1) return n + ' тема';
+  if (last >= 2 && last <= 4) return n + ' темы';
+  return n + ' тем';
+}
+
+let currentSubjectId = null;
+
+function toggleAddForm(force) {
+  const form = document.getElementById('addForm');
+  if (!form) return;
+  const show = typeof force === 'boolean' ? force : form.style.display === 'none';
+  form.style.display = show ? 'block' : 'none';
+  if (show) {
+    const titleInput = document.getElementById('addTopicTitle');
+    if (titleInput) titleInput.focus();
+  }
+}
+
+function saveNewTopic() {
+  if (!currentSubjectId) return;
+  const titleEl = document.getElementById('addTopicTitle');
+  const contentEl = document.getElementById('addTopicContent');
+  const title = (titleEl.value || '').trim();
+  const content = (contentEl.value || '').trim();
+  if (!title) {
+    titleEl.focus();
+    titleEl.style.borderColor = '#d45a7a';
+    return;
+  }
+  titleEl.style.borderColor = '';
+  const userTopics = getUserTopics(currentSubjectId);
+  userTopics.push({
+    id: 'user-' + Date.now(),
+    num: 'Моя тема',
+    title: title,
+    content: content || 'Текст пока не добавлен.'
+  });
+  saveUserTopics(currentSubjectId, userTopics);
+  titleEl.value = '';
+  contentEl.value = '';
+  toggleAddForm(false);
+  renderSubject(currentSubjectId);
+  // update home counts too
+  renderHome();
+}
+
+function deleteUserTopic(subjectId, userIndex) {
+  // no confirm() — sandboxed previews may block modals
+
+  const userTopics = getUserTopics(subjectId);
+  if (userIndex < 0 || userIndex >= userTopics.length) return;
+  userTopics.splice(userIndex, 1);
+  saveUserTopics(subjectId, userTopics);
+  // if we are on subject page, re-render
+  const hash = location.hash.replace(/^#/, '') || 'home';
+  const parts = hash.split('/').map(p => decodeURIComponent(p));
+  if (parts[0] === 'subject' && parts[1] === subjectId) {
+    renderSubject(subjectId);
+  } else {
+    handleRoute();
+  }
+  renderHome();
+}
+
+// ---------- RENDER ----------
+function renderHome() {
+  const grid = document.getElementById('subjectsGrid');
+  grid.innerHTML = DATA.subjects.map(s => {
+    const iconText = s.id === 'history' ? 'А2' : s.id === 'math' ? '∑' : s.id === 'russian' ? 'АЯ' : 'ВП';
+    const count = getAllTopics(s.id).length;
+    return `
+    <article class="subject-card" onclick="navigate('subject','${esc(s.id)}')" role="button" tabindex="0" aria-label="Открыть предмет ${esc(s.name)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('subject','${esc(s.id)}')}">
+      <div class="subject-card-top">
+        <span class="subject-num">${esc(s.num)}</span>
+        <span class="subject-tag">${esc(s.tag)}</span>
+      </div>
+      <div class="subject-visual" aria-hidden="true">
+        <div class="subject-icon">${esc(iconText)}</div>
+        <div class="subject-icon-accent"></div>
+      </div>
+      <h3 class="subject-name">${esc(s.nameUpper)}</h3>
+      <p class="subject-desc">${esc(s.description)}</p>
+      <div class="subject-footer">
+        <div class="subject-count"><strong>${esc(String(count))}</strong> ${esc(topicCountLabel(count).replace(/^\d+\s+/, ''))}</div>
+        <span class="card-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </div>
+    </article>`;
+  }).join('');
+
+  const total = getTotalTopicCount();
+  document.getElementById('statTopics').textContent = String(total);
+  document.getElementById('footerCount').textContent = String(total);
+}
+
+function renderSubject(subjectId) {
+  const s = getSubject(subjectId);
+  if (!s) { navigate('home'); return; }
+  currentSubjectId = subjectId;
+  const topics = getAllTopics(subjectId);
+  document.getElementById('subjectBreadcrumb').textContent = s.name;
+  document.getElementById('subjectNum').textContent = s.num;
+  document.getElementById('subjectTitle').textContent = s.nameUpper;
+  document.getElementById('subjectSubtitle').textContent = s.subtitle;
+  document.getElementById('subjectCount').textContent = String(topics.length);
+  document.getElementById('subjectFileName').textContent = s.fileName;
+  const pdfLink = document.getElementById('subjectPdfLink');
+  pdfLink.href = s.file;
+
+  // hide add form when switching subjects
+  const form = document.getElementById('addForm');
+  if (form) form.style.display = 'none';
+
+  const list = document.getElementById('topicList');
+  list.innerHTML = topics.map((t, idx) => {
+    const preview = makePreview(t.content);
+    const num = String(idx + 1).padStart(2, '0');
+    const badge = t._user ? '<span class="topic-user-badge">Моя тема</span>' : '';
+    const deleteBtn = t._user ? `<button class="topic-delete-btn" onclick="event.stopPropagation(); deleteUserTopic('${esc(s.id)}', ${t._userIndex})">Удалить</button>` : '';
+    return `
+    <li class="topic-item">
+      <div class="topic-link" onclick="navigate('topic','${esc(s.id)}',${idx})" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('topic','${esc(s.id)}',${idx})}">
+        <div class="topic-num">${num}</div>
+        <div class="topic-body">
+          <h3 class="topic-title">${esc(t.title)} ${badge}</h3>
+          <p class="topic-preview">${esc(preview)}</p>
+          ${deleteBtn}
+        </div>
+        <div class="topic-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </div>
+    </li>`;
+  }).join('');
+}
+
+function makePreview(text) {
+  if (!text) return '';
+  // strip markdown markers and headings
+  let t = text.replace(/\r/g, '');
+  t = t.replace(/^#{1,4}\s+/gm, '');
+  t = t.replace(/\*\*/g, '');
+  t = t.replace(/^>\s?/gm, '');
+  t = t.replace(/^[-•]\s+/gm, '');
+  t = t.replace(/^\d+[\.\)]\s+/gm, '');
+  t = t.replace(/\n+/g, ' ');
+  t = t.replace(/\s+/g, ' ').trim();
+  return t.slice(0, 180) + (t.length > 180 ? '…' : '');
+}
+
+function renderTopic(subjectId, topicIndex) {
+  const s = getSubject(subjectId);
+  if (!s) { navigate('home'); return; }
+  const topics = getAllTopics(subjectId);
+  const t = topics[topicIndex];
+  if (!t) { navigate('subject', subjectId); return; }
+
+  document.getElementById('topicBreadcrumbSubject').textContent = s.name;
+  document.getElementById('topicBreadcrumbSubject').onclick = () => navigate('subject', subjectId);
+  document.getElementById('topicBreadcrumbTopic').textContent = t._user ? ('Моя тема') : t.num;
+  document.getElementById('topicHeroLabel').textContent = s.name + ' / ' + (t._user ? 'Моя тема' : t.num);
+  // Title: make it big. Use the topic title as-is.
+  document.getElementById('topicTitle').innerHTML = esc(t.title);
+  document.getElementById('topicMetaSubject').textContent = s.name;
+  document.getElementById('topicMetaIndex').textContent = (topicIndex + 1) + ' из ' + topics.length;
+  document.getElementById('topicPdfLink').href = s.file;
+  document.getElementById('asidePdfLink').href = s.file;
+  document.getElementById('asidePdfName').textContent = s.fileName;
+  document.getElementById('asideSubjectLink').textContent = s.nameUpper;
+  document.getElementById('asideSubjectLink').onclick = (e) => { e.preventDefault(); navigate('subject', subjectId); };
+  document.getElementById('asideSubjectLink').href = '#subject/' + subjectId;
+  document.getElementById('asideSubjectMeta').textContent = s.subtitle + '. ' + topicCountLabel(topics.length) + '.';
+
+  // Content
+  const kicker = '<div class="kicker-line">' + esc(t._user ? 'Моя тема' : t.num) + ' · ' + esc(s.name) + '</div>\n';
+  document.getElementById('topicContent').innerHTML = kicker + formatContent(t.content);
+
+  // Aside topic list
+  const asideList = document.getElementById('asideTopicList');
+  asideList.innerHTML = topics.map((tt, idx) => {
+    const active = idx === topicIndex ? ' active' : '';
+    return `<li><a class="aside-topic-link${active}" href="#topic/${esc(s.id)}/${idx}" onclick="event.preventDefault();navigate('topic','${esc(s.id)}',${idx})"><span class="n">${String(idx+1).padStart(2,'0')}</span><span>${esc(tt.title)}</span></a></li>`;
+  }).join('');
+
+  // Prev/next
+  const prevWrap = document.getElementById('prevTopicWrap');
+  const nextWrap = document.getElementById('nextTopicWrap');
+  if (topicIndex > 0) {
+    const prev = topics[topicIndex - 1];
+    prevWrap.className = '';
+    prevWrap.innerHTML = `<a class="topic-nav-link prev" href="#topic/${esc(s.id)}/${topicIndex-1}" onclick="event.preventDefault();navigate('topic','${esc(s.id)}',${topicIndex-1})">
+      <span class="topic-nav-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+      <span><span class="topic-nav-dir">Предыдущая тема</span><span class="topic-nav-title">${esc(prev.title)}</span></span>
+    </a>`;
+  } else {
+    prevWrap.className = 'topic-nav-empty';
+    prevWrap.innerHTML = '';
+  }
+  if (topicIndex < topics.length - 1) {
+    const next = topics[topicIndex + 1];
+    nextWrap.className = '';
+    nextWrap.innerHTML = `<a class="topic-nav-link next" href="#topic/${esc(s.id)}/${topicIndex+1}" onclick="event.preventDefault();navigate('topic','${esc(s.id)}',${topicIndex+1})">
+      <span><span class="topic-nav-dir">Следующая тема</span><span class="topic-nav-title">${esc(next.title)}</span></span>
+      <span class="topic-nav-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>`;
+  } else {
+    nextWrap.className = 'topic-nav-empty';
+    nextWrap.innerHTML = '';
+  }
+
+  document.getElementById('backToSubjectBtn').onclick = () => navigate('subject', subjectId);
+  document.getElementById('backToSubjectLabel').textContent = s.name;
+}
+
+// ---------- NAVIGATION ----------
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const el = document.getElementById('view-' + name);
+  if (el) el.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'instant'});
+}
+
+function setActiveNav(id) {
+  document.querySelectorAll('.main-nav .nav-link').forEach(a => {
+    a.classList.toggle('active', a.dataset.nav === id);
+  });
+}
+
+function navigate(view, subjectId, topicIndex) {
+  if (view === 'home') {
+    location.hash = '#home';
+  } else if (view === 'subject') {
+    location.hash = '#subject/' + encodeURIComponent(subjectId);
+  } else if (view === 'topic') {
+    location.hash = '#topic/' + encodeURIComponent(subjectId) + '/' + encodeURIComponent(String(topicIndex));
+  }
+}
+
+function handleRoute() {
+  const hash = location.hash.replace(/^#/, '') || 'home';
+  const parts = hash.split('/').map(p => decodeURIComponent(p));
+
+  if (parts[0] === 'subject' && parts[1]) {
+    const s = getSubject(parts[1]);
+    if (!s) { navigate('home'); return; }
+    renderSubject(parts[1]);
+    showView('subject');
+    setActiveNav(parts[1]);
+    document.title = s.name + ' — Конспекты';
+    return;
+  }
+
+  if (parts[0] === 'topic' && parts[1] && parts[2] !== undefined) {
+    const idx = parseInt(parts[2], 10);
+    const s = getSubject(parts[1]);
+    const topics = s ? getAllTopics(parts[1]) : [];
+    if (!s || isNaN(idx) || idx < 0 || idx >= topics.length) {
+      if (s) { navigate('subject', parts[1]); } else { navigate('home'); }
+      return;
+    }
+    renderTopic(parts[1], idx);
+    showView('topic');
+    setActiveNav(parts[1]);
+    document.title = topics[idx].title + ' — Конспекты';
+    return;
+  }
+
+  // home
+  renderHome();
+  showView('home');
+  setActiveNav('home');
+  document.title = 'Конспекты — личный архив';
+}
+
+// Mobile menu
+const menuToggle = document.getElementById('menuToggle');
+const mobileNav = document.getElementById('mobileNav');
+menuToggle.addEventListener('click', () => {
+  const open = mobileNav.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+function closeMobileNav() {
+  mobileNav.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+}
+
+// Init
+window.addEventListener('hashchange', handleRoute);
+renderHome();
+handleRoute();
+
+</script>
+</body>
+</html>
